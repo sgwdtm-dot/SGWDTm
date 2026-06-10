@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="description" content="Sanowar Graphic & Web Designer (SGWD) - Premium Freelance Portfolio. Professional graphic design and web development services.">
+    <meta name="theme-color" content="#1B5E20">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SGWD">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="SGWD">
+
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="robots" content="noarchive, noimageindex, nosnippet">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; img-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdnjs.cloudflare.com https://www.googletagmanager.com; connect-src 'self' https: wss:; frame-src 'self' https://www.facebook.com https://web.facebook.com; worker-src 'self' blob:;">
+
+    <link rel="manifest" id="dynamicManifest" href="data:application/json,{}">
+    <link rel="apple-touch-icon" id="appleTouchIcon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='32' fill='%231B5E20'/%3E%3Ctext x='96' y='120' text-anchor='middle' fill='white' font-size='90' font-weight='bold' font-family='Arial'%3ES%3C/text%3E%3C/svg%3E">
+
+    <title>Sanowar Graphic & Web Designer (SGWD) | Premium Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+    <style>
+        :root {
+            --bg: #f5f7f6;
+            --surface: rgba(255, 255, 255, 0.75);
+            --surface-solid: #ffffff;
+            --text: #1a1a1a;
+            --text-secondary: #555;
+            --primary: #1B5E20;
+            --primary-light: #2E7D32;
+            --primary-dark: #0D3B0F;
+            --accent: #4CAF50;
+            --accent-glow: rgba(76, 175, 80, 0.3);
+            --border: rgba(0, 0, 0, 0.08);
+            --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.12);
+            --shadow-xl: 0 32px 80px rgba(0, 0, 0, 0.2);
+            --glass-bg: rgba(255, 255, 255, 0.55);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --glass-blur: blur(20px);
+            --radius-sm: 12px;
+            --radius: 18px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font: 'Inter', system-ui, -apple-system, sans-serif;
+            --font-bengali: 'Noto Sans Bengali', 'Inter', sans-serif;
+            --nav-height: 70px;
+            --card-hover: translateY(-4px);
+            --chat-primary: #1B5E20;
+            --chat-bubble-user: #1B5E20;
+            --chat-bubble-bot: #f0f0f0;
+            --chat-accent: #4CAF50;
+            --chat-surface: #ffffff;
+            --chat-text: #1a1a1a;
+            --chat-text-light: #666;
+            --chat-shadow: 0 16px 48px rgba(0, 0, 0, 0.15);
+            --install-popup-bg: rgba(255, 255, 255, 0.95);
+            --install-popup-overlay: rgba(0, 0, 0, 0.6);
+        }
+
+        .dark-mode {
+            --bg: #0f1115;
+            --surface: rgba(30, 32, 38, 0.8);
+            --surface-solid: #1a1c22;
+            --text: #e8e8e8;
+            --text-secondary: #aaa;
+            --primary: #4CAF50;
+            --primary-light: #66BB6A;
+            --primary-dark: #388E3C;
+            --accent: #81C784;
+            --accent-glow: rgba(129, 199, 132, 0.25);
+            --border: rgba(255, 255, 255, 0.1);
+            --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.5);
+            --shadow-xl: 0 32px 80px rgba(0, 0, 0, 0.6);
+            --glass-bg: rgba(30, 32, 38, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --chat-bubble-bot: #2a2d35;
+            --chat-surface: #1a1c22;
+            --chat-text: #e8e8e8;
+            --chat-text-light: #aaa;
+            --chat-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+            --install-popup-bg: rgba(26, 28, 34, 0.96);
+            --install-popup-overlay: rgba(0, 0, 0, 0.75);
+        }
+
+        /* ... all existing styles remain the same ... */
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; font-size:16px; -webkit-tap-highlight-color:transparent; -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none; }
+        input, textarea, select, [contenteditable] { -webkit-user-select:text; -moz-user-select:text; -ms-user-select:text; user-select:text; }
+        body { font-family:var(--font); background:var(--bg); color:var(--text); line-height:1.6; min-height:100vh; transition:background 0.4s, color 0.4s; -webkit-font-smoothing:antialiased; overflow-x:hidden; -webkit-overflow-scrolling:touch; -webkit-touch-callout:none; -webkit-user-drag:none; }
+        body::before { content:''; position:fixed; top:-40%; left:-20%; width:80%; height:80%; background:radial-gradient(ellipse, var(--accent-glow) 0%, transparent 70%); pointer-events:none; z-index:0; transition:opacity 0.4s; }
+        body::after { content:''; position:fixed; bottom:-30%; right:-15%; width:70%; height:70%; background:radial-gradient(ellipse, rgba(27,94,32,0.12) 0%, transparent 70%); pointer-events:none; z-index:0; transition:opacity 0.4s; }
+
+        @media print { body,.portfolio-card,.img-wrap,img,.hero,.section,.navbar,.chat-widget,.floating-buttons,.visitor-counter,.install-popup-overlay,.install-success-overlay,.update-popup-overlay{display:none!important;opacity:0!important;visibility:hidden!important} body::after{content:'Printing is disabled to protect content. © SGWD';display:block!important;font-size:2rem;text-align:center;margin-top:40vh;color:#000;} }
+
+        .navbar { position:fixed; top:0; left:0; right:0; z-index:1000; height:var(--nav-height); background:var(--glass-bg); backdrop-filter:var(--glass-blur); -webkit-backdrop-filter:var(--glass-blur); border-bottom:1px solid var(--glass-border); display:flex; align-items:center; justify-content:space-between; padding:0 24px; transition:all 0.4s; box-shadow:var(--shadow-sm); }
+        .navbar.scrolled { box-shadow:var(--shadow-md); background:var(--surface); }
+        .nav-brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.2rem; color:var(--primary); text-decoration:none; letter-spacing:-0.5px; }
+        .nav-brand .logo-icon { width:40px; height:40px; border-radius:var(--radius-sm); background:linear-gradient(135deg, var(--primary), var(--accent)); display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.1rem; font-weight:800; box-shadow:0 4px 15px var(--accent-glow); pointer-events:none; -webkit-user-drag:none; }
+        .nav-links { display:flex; align-items:center; gap:8px; list-style:none; }
+        .nav-links a { text-decoration:none; color:var(--text); font-weight:500; padding:8px 16px; border-radius:100px; transition:var(--transition); font-size:0.9rem; position:relative; }
+        .nav-links a:hover, .nav-links a.active { background:var(--primary); color:#fff; box-shadow:0 4px 16px var(--accent-glow); }
+        .nav-actions { display:flex; align-items:center; gap:10px; flex-shrink:0; }
+        .btn { padding:10px 20px; border-radius:100px; border:none; cursor:pointer; font-weight:600; font-size:0.9rem; font-family:var(--font); transition:var(--transition); text-decoration:none; display:inline-flex; align-items:center; gap:8px; letter-spacing:0.2px; white-space:nowrap; }
+        .btn-primary { background:var(--primary); color:#fff; box-shadow:0 4px 18px var(--accent-glow); }
+        .btn-primary:hover { background:var(--primary-light); transform:translateY(-2px); box-shadow:0 8px 28px var(--accent-glow); }
+        .btn-outline { background:transparent; border:2px solid var(--primary); color:var(--primary); }
+        .btn-outline:hover { background:var(--primary); color:#fff; }
+        .btn-glass { background:var(--glass-bg); backdrop-filter:var(--glass-blur); -webkit-backdrop-filter:var(--glass-blur); border:1px solid var(--glass-border); color:var(--text); box-shadow:var(--shadow-sm); }
+        .btn-glass:hover { box-shadow:var(--shadow-md); transform:translateY(-2px); }
+        .btn-sm { padding:6px 14px; font-size:0.8rem; }
+        .btn-xs { padding:4px 10px; font-size:0.7rem; border-radius:8px; }
+        .btn-danger { background:#c62828; color:#fff; border:none; }
+        .btn-danger:hover { background:#b71c1c; }
+        .btn-icon { width:40px; height:40px; padding:0; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.1rem; }
+        .btn-fb-follow { background:linear-gradient(135deg, #1877F2, #0C5DC7); color:#fff; border:none; box-shadow:0 4px 18px rgba(24,119,242,0.35); font-weight:600; animation:fb-pulse 3s infinite; }
+        .btn-fb-follow:hover { transform:translateY(-3px); box-shadow:0 8px 28px rgba(24,119,242,0.5); background:linear-gradient(135deg, #1a80ff, #0e62d4); }
+        @keyframes fb-pulse { 0%,100%{ box-shadow:0 4px 18px rgba(24,119,242,0.35); } 50%{ box-shadow:0 4px 32px rgba(24,119,242,0.65); } }
+        .dark-toggle { cursor:pointer; width:40px; height:40px; border-radius:50%; border:1px solid var(--border); background:var(--glass-bg); backdrop-filter:var(--glass-blur); display:flex; align-items:center; justify-content:center; transition:var(--transition); color:var(--text); font-size:1.1rem; flex-shrink:0; }
+        .dark-toggle:hover { box-shadow:var(--shadow-md); transform:rotate(20deg); }
+        .hamburger { display:none; cursor:pointer; font-size:1.5rem; color:var(--text); background:none; border:none; padding:8px; }
+
+        .install-popup-overlay { position:fixed; inset:0; z-index:99990; background:var(--install-popup-overlay); display:flex; align-items:center; justify-content:center; padding:20px; opacity:0; visibility:hidden; transition:opacity 0.4s, visibility 0.4s; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+        .install-popup-overlay.active { opacity:1; visibility:visible; }
+        .install-popup { background:var(--install-popup-bg); border-radius:28px; padding:0; max-width:420px; width:100%; box-shadow:var(--shadow-xl); border:1px solid var(--glass-border); overflow:hidden; transform:translateY(40px) scale(0.9); transition:transform 0.45s cubic-bezier(0.34,1.56,0.64,1); backdrop-filter:blur(30px); -webkit-backdrop-filter:blur(30px); position:relative; }
+        .install-popup-overlay.active .install-popup { transform:translateY(0) scale(1); }
+        .install-popup-header { background:linear-gradient(135deg, #1B5E20, #2E7D32, #4CAF50); padding:32px 24px 40px; text-align:center; position:relative; color:#fff; overflow:hidden; }
+        .install-popup-header::after { content:''; position:absolute; bottom:-28px; left:0; right:0; height:56px; background:var(--install-popup-bg); border-radius:50% 50% 0 0; }
+        .install-popup-icon-wrap { width:80px; height:80px; border-radius:22px; margin:0 auto 14px; background:rgba(255,255,255,0.2); display:flex; align-items:center; justify-content:center; overflow:hidden; border:3px solid rgba(255,255,255,0.5); box-shadow:0 8px 32px rgba(0,0,0,0.3); position:relative; z-index:2; }
+        .install-popup-icon-wrap img { width:100%; height:100%; object-fit:cover; pointer-events:none; -webkit-user-drag:none; }
+        .install-popup-icon-wrap .icon-fallback { font-size:3rem; font-weight:900; color:#fff; }
+        .install-popup-header h3 { font-size:1.3rem; font-weight:700; margin:0; position:relative; z-index:2; letter-spacing:-0.3px; }
+        .install-popup-header .dev-name { font-size:0.8rem; opacity:0.85; margin-top:2px; position:relative; z-index:2; }
+        .install-popup-body { padding:20px 24px 8px; text-align:center; }
+        .install-popup-body .rating-row { display:flex; align-items:center; justify-content:center; gap:6px; margin-bottom:8px; font-size:0.9rem; }
+        .install-popup-body .stars { color:#f4b400; font-size:1.1rem; letter-spacing:1px; }
+        .install-popup-body .download-count { font-size:0.78rem; color:var(--text-secondary); margin-bottom:12px; }
+        .install-popup-body .screenshot-preview { width:100%; height:160px; border-radius:16px; overflow:hidden; margin-bottom:6px; background:var(--border); border:1px solid var(--glass-border); }
+        .install-popup-body .screenshot-preview img { width:100%; height:100%; object-fit:cover; pointer-events:none; -webkit-user-drag:none; }
+        .install-popup-body .app-desc { font-size:0.8rem; color:var(--text-secondary); line-height:1.4; margin-bottom:6px; }
+        .install-popup-actions { display:flex; gap:10px; padding:8px 24px 24px; flex-wrap:wrap; }
+        .install-popup-actions .btn-install { flex:1; min-width:140px; padding:14px 20px; border-radius:100px; background:linear-gradient(135deg, #1B5E20, #4CAF50); color:#fff; border:none; font-weight:700; font-size:1rem; cursor:pointer; font-family:var(--font); box-shadow:0 6px 24px rgba(27,94,32,0.4); transition:all 0.3s; display:flex; align-items:center; justify-content:center; gap:8px; letter-spacing:0.3px; }
+        .install-popup-actions .btn-install:hover { transform:translateY(-3px); box-shadow:0 10px 32px rgba(27,94,32,0.55); background:linear-gradient(135deg, #2E7D32, #66BB6A); }
+        .install-popup-actions .btn-install:active { transform:scale(0.95); }
+        .install-popup-actions .btn-cancel { flex:0 0 auto; padding:14px 18px; border-radius:100px; background:transparent; border:2px solid var(--border); color:var(--text-secondary); font-weight:600; cursor:pointer; font-family:var(--font); font-size:0.9rem; transition:all 0.3s; }
+        .install-popup-actions .btn-cancel:hover { border-color:var(--text-secondary); color:var(--text); }
+        .install-popup-close-x { position:absolute; top:12px; right:14px; z-index:10; width:32px; height:32px; border-radius:50%; background:rgba(255,255,255,0.2); border:none; color:#fff; cursor:pointer; font-size:1rem; display:flex; align-items:center; justify-content:center; transition:all 0.3s; }
+        .install-popup-close-x:hover { background:rgba(255,255,255,0.35); }
+        .install-guide-steps { text-align:left; margin:0 auto; max-width:280px; padding:10px 0; }
+        .install-guide-steps .step { display:flex; align-items:flex-start; gap:10px; margin-bottom:12px; font-size:0.85rem; color:var(--text); }
+        .install-guide-steps .step i { margin-top:2px; color:var(--primary); }
+
+        .install-success-overlay { position:fixed; inset:0; z-index:99995; background:rgba(0,0,0,0.7); display:flex; align-items:center; justify-content:center; padding:20px; opacity:0; visibility:hidden; transition:opacity 0.4s, visibility 0.4s; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+        .install-success-overlay.active { opacity:1; visibility:visible; }
+        .install-success-card { background:var(--install-popup-bg); border-radius:28px; padding:36px 28px; max-width:380px; width:100%; text-align:center; box-shadow:var(--shadow-xl); border:1px solid var(--glass-border); animation:popIn 0.5s cubic-bezier(0.34,1.56,0.64,1); }
+        @keyframes popIn { from{ transform:scale(0.7); opacity:0; } to{ transform:scale(1); opacity:1; } }
+        .install-success-card .success-icon { font-size:4rem; margin-bottom:12px; animation:bounceIn 0.6s ease; }
+        @keyframes bounceIn { 0%,100%{ transform:scale(1); } 40%{ transform:scale(1.3); } 70%{ transform:scale(0.9); } }
+        .install-success-card h3 { font-weight:700; font-size:1.4rem; margin-bottom:6px; }
+        .install-success-card p { color:var(--text-secondary); font-size:0.9rem; margin-bottom:18px; }
+        .install-success-card .btn-ok { padding:12px 32px; border-radius:100px; background:var(--primary); color:#fff; border:none; cursor:pointer; font-weight:600; font-family:var(--font); font-size:0.95rem; }
+
+        .update-popup-overlay { position:fixed; inset:0; z-index:99992; background:rgba(0,0,0,0.65); display:flex; align-items:center; justify-content:center; padding:20px; opacity:0; visibility:hidden; transition:opacity 0.4s, visibility 0.4s; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+        .update-popup-overlay.active { opacity:1; visibility:visible; }
+        .update-popup-card { background:var(--install-popup-bg); border-radius:24px; padding:28px 24px; max-width:380px; width:100%; text-align:center; box-shadow:var(--shadow-xl); border:1px solid var(--glass-border); animation:popIn 0.5s cubic-bezier(0.34,1.56,0.64,1); }
+        .update-popup-card .update-icon { font-size:3rem; margin-bottom:10px; }
+        .update-popup-card h3 { font-weight:700; font-size:1.2rem; margin-bottom:4px; }
+        .update-popup-card p { color:var(--text-secondary); font-size:0.85rem; margin-bottom:16px; }
+        .update-popup-card .btn-update { padding:12px 28px; border-radius:100px; background:linear-gradient(135deg, #1B5E20, #4CAF50); color:#fff; border:none; cursor:pointer; font-weight:700; font-family:var(--font); box-shadow:0 6px 24px rgba(27,94,32,0.4); transition:all 0.3s; }
+        .update-popup-card .btn-update:hover { transform:translateY(-2px); box-shadow:0 10px 32px rgba(27,94,32,0.55); }
+        .update-popup-card .btn-later { display:block; margin-top:10px; background:none; border:none; color:var(--text-secondary); cursor:pointer; font-size:0.8rem; font-family:var(--font); text-decoration:underline; }
+
+        .hero { padding:140px 24px 80px; text-align:center; position:relative; z-index:1; max-width:900px; margin:0 auto; }
+        .hero-badge { display:inline-block; padding:8px 18px; border-radius:100px; background:var(--glass-bg); backdrop-filter:var(--glass-blur); border:1px solid var(--glass-border); font-weight:500; font-size:0.85rem; color:var(--primary); margin-bottom:20px; animation:fadeInUp 0.6s ease; pointer-events:none; }
+        .hero h1 { font-size:clamp(2.4rem,5vw,3.8rem); font-weight:800; letter-spacing:-1px; line-height:1.15; margin-bottom:16px; animation:fadeInUp 0.7s ease; pointer-events:none; }
+        .hero h1 .highlight { background:linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+        .hero p { font-size:1.15rem; color:var(--text-secondary); max-width:600px; margin:0 auto 28px; animation:fadeInUp 0.8s ease; pointer-events:none; }
+        .hero-buttons { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; animation:fadeInUp 0.9s ease; }
+        @keyframes fadeInUp { from{ opacity:0; transform:translateY(30px); } to{ opacity:1; transform:translateY(0); } }
+
+        .section { padding:60px 24px; position:relative; z-index:1; max-width:1300px; margin:0 auto; }
+        .section-header { text-align:center; margin-bottom:48px; }
+        .section-header h2 { font-size:2rem; font-weight:700; letter-spacing:-0.5px; margin-bottom:8px; pointer-events:none; }
+        .section-header p { color:var(--text-secondary); font-size:1rem; pointer-events:none; }
+
+        .filter-pills { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:36px; }
+        .filter-pill { padding:8px 18px; border-radius:100px; border:1px solid var(--border); background:var(--glass-bg); backdrop-filter:var(--glass-blur); cursor:pointer; font-weight:500; font-size:0.85rem; transition:var(--transition); color:var(--text); font-family:var(--font); white-space:nowrap; }
+        .filter-pill.active, .filter-pill:hover { background:var(--primary); color:#fff; border-color:var(--primary); box-shadow:0 4px 16px var(--accent-glow); }
+
+        .search-wrap { max-width:500px; margin:0 auto 36px; position:relative; }
+        .search-wrap input { width:100%; padding:14px 20px 14px 48px; border-radius:100px; border:1px solid var(--border); background:var(--glass-bg); backdrop-filter:var(--glass-blur); font-family:var(--font); font-size:0.95rem; color:var(--text); transition:var(--transition); outline:none; }
+        .search-wrap input:focus { border-color:var(--primary); box-shadow:0 0 0 4px var(--accent-glow); }
+        .search-wrap i { position:absolute; left:18px; top:50%; transform:translateY(-50%); color:var(--text-secondary); pointer-events:none; }
+
+        .portfolio-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:24px; }
+        .portfolio-card { background:var(--surface); border-radius:var(--radius-lg); overflow:hidden; border:1px solid var(--glass-border); box-shadow:var(--shadow-sm); transition:var(--transition); position:relative; cursor:pointer; backdrop-filter:var(--glass-blur); -webkit-backdrop-filter:var(--glass-blur); will-change:transform; -webkit-user-drag:none; }
+        .portfolio-card:hover { transform:var(--card-hover); box-shadow:var(--shadow-lg); border-color:var(--primary); }
+
+        .img-wrap { position:relative; width:100%; height:240px; overflow:hidden; background:#e8e8e8; cursor:default; }
+        .dark-mode .img-wrap { background:#252830; }
+        .img-wrap img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s; pointer-events:none; -webkit-user-drag:none; -webkit-touch-callout:none; -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none; draggable:false; }
+        .portfolio-card:hover .img-wrap img { transform:scale(1.08); }
+
+        .watermark-overlay { position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:3; opacity:0.13; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='60' viewBox='0 0 180 60'%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.35em' font-family='Arial,sans-serif' font-size='16' font-weight='bold' fill='%231B5E20' transform='rotate(-25,90,30)' opacity='0.9'%3ESGWD%3C/text%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.35em' font-family='Arial,sans-serif' font-size='16' font-weight='bold' fill='%231B5E20' transform='rotate(-25,45,30)' opacity='0.7'%3ESGWD%3C/text%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.35em' font-family='Arial,sans-serif' font-size='16' font-weight='bold' fill='%231B5E20' transform='rotate(-25,135,30)' opacity='0.7'%3ESGWD%3C/text%3E%3C/svg%3E"); background-repeat:repeat; background-size:180px 60px; }
+        .dark-mode .watermark-overlay { opacity:0.18; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='60' viewBox='0 0 180 60'%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.35em' font-family='Arial,sans-serif' font-size='16' font-weight='bold' fill='%234CAF50' transform='rotate(-25,90,30)' opacity='0.9'%3ESGWD%3C/text%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.35em' font-family='Arial,sans-serif' font-size='16' font-weight='bold' fill='%234CAF50' transform='rotate(-25,45,30)' opacity='0.7'%3ESGWD%3C/text%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.35em' font-family='Arial,sans-serif' font-size='16' font-weight='bold' fill='%234CAF50' transform='rotate(-25,135,30)' opacity='0.7'%3ESGWD%3C/text%3E%3C/svg%3E"); }
+
+        .img-protect-shield { position:absolute; top:0; left:0; width:100%; height:100%; z-index:4; cursor:zoom-in; background:transparent; }
+
+        .portfolio-card .card-body { padding:18px; position:relative; z-index:1; }
+        .portfolio-card .card-body h3 { font-weight:600; font-size:1.05rem; margin-bottom:4px; pointer-events:none; }
+        .portfolio-card .card-body .price { color:var(--primary); font-weight:700; font-size:1.2rem; pointer-events:none; }
+        .portfolio-card .card-body .category-tag { display:inline-block; padding:4px 10px; border-radius:100px; background:var(--accent-glow); color:var(--primary); font-size:0.75rem; font-weight:500; margin-bottom:8px; pointer-events:none; }
+        .portfolio-card .card-body .website-link { display:inline-flex; align-items:center; gap:4px; color:var(--primary); font-size:0.78rem; font-weight:500; text-decoration:none; margin-top:4px; padding:4px 10px; border-radius:100px; background:var(--accent-glow); transition:var(--transition); }
+        .portfolio-card .card-body .website-link:hover { background:var(--primary); color:#fff; }
+        .portfolio-card .card-actions { display:flex; gap:8px; flex-wrap:wrap; padding:0 18px 16px; position:relative; z-index:1; }
+        .portfolio-card .card-actions button { flex:1; min-width:60px; padding:8px 10px; border-radius:100px; border:1px solid var(--border); background:var(--glass-bg); cursor:pointer; font-size:0.78rem; font-weight:500; transition:var(--transition); color:var(--text); font-family:var(--font); display:flex; align-items:center; justify-content:center; gap:4px; }
+        .portfolio-card .card-actions button:hover { background:var(--primary); color:#fff; border-color:var(--primary); }
+        .portfolio-card .card-actions .btn-order-now { background:var(--primary); color:#fff; border-color:var(--primary); font-weight:600; }
+        .portfolio-card .card-actions .btn-order-now:hover { background:var(--primary-dark); }
+        .like-btn.liked { color:#e91e63 !important; border-color:#e91e63 !important; background:rgba(233,30,99,0.1) !important; }
+
+        .zoom-modal { position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.92); display:flex; align-items:center; justify-content:center; cursor:zoom-out; opacity:0; visibility:hidden; transition:0.3s; }
+        .zoom-modal.active { opacity:1; visibility:visible; }
+        .zoom-modal img { max-width:88vw; max-height:85vh; border-radius:var(--radius); cursor:default; box-shadow:var(--shadow-lg); pointer-events:none; -webkit-user-drag:none; -webkit-touch-callout:none; user-select:none; }
+        .zoom-modal .zoom-watermark { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) rotate(-30deg); font-size:clamp(2rem,5vw,5rem); font-weight:900; color:rgba(255,255,255,0.12); pointer-events:none; z-index:2; white-space:nowrap; letter-spacing:0.3em; }
+        .zoom-modal .close-zoom { position:absolute; top:20px; right:30px; color:#fff; font-size:2rem; cursor:pointer; z-index:3; }
+
+        .modal-overlay { position:fixed; inset:0; z-index:8000; background:rgba(0,0,0,0.55); display:flex; align-items:center; justify-content:center; padding:20px; opacity:0; visibility:hidden; transition:0.3s; backdrop-filter:blur(4px); }
+        .modal-overlay.active { opacity:1; visibility:visible; }
+        .modal { background:var(--surface-solid); border-radius:var(--radius-xl); padding:32px; max-width:550px; width:100%; max-height:85vh; overflow-y:auto; box-shadow:var(--shadow-lg); position:relative; border:1px solid var(--glass-border); -webkit-overflow-scrolling:touch; }
+        .modal h3 { font-size:1.4rem; font-weight:700; margin-bottom:20px; text-align:center; pointer-events:none; }
+        .modal .close-modal { position:absolute; top:14px; right:18px; cursor:pointer; font-size:1.4rem; color:var(--text-secondary); background:none; border:none; transition:var(--transition); z-index:1; }
+        .modal .close-modal:hover { color:var(--text); }
+        .form-group { margin-bottom:16px; }
+        .form-group label { display:block; font-weight:500; margin-bottom:6px; font-size:0.9rem; color:var(--text); pointer-events:none; }
+        .form-group input, .form-group select, .form-group textarea { width:100%; padding:12px 16px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--glass-bg); font-family:var(--font); font-size:0.9rem; color:var(--text); transition:var(--transition); outline:none; resize:vertical; -webkit-appearance:none; appearance:none; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--primary); box-shadow:0 0 0 4px var(--accent-glow); }
+        .form-group textarea { min-height:90px; }
+
+        .toast-container { position:fixed; top:20px; right:20px; z-index:99999; display:flex; flex-direction:column; gap:10px; max-width:calc(100vw - 40px); }
+        .toast { padding:14px 22px; border-radius:var(--radius-sm); color:#fff; font-weight:500; font-size:0.9rem; animation:slideInRight 0.4s ease; box-shadow:var(--shadow-md); backdrop-filter:blur(10px); max-width:380px; word-wrap:break-word; }
+        .toast.success { background:#2E7D32; }
+        .toast.error { background:#c62828; }
+        .toast.info { background:#1565C0; }
+        @keyframes slideInRight { from{ opacity:0; transform:translateX(100px); } to{ opacity:1; transform:translateX(0); } }
+
+        .floating-buttons { position:fixed; bottom:24px; right:24px; z-index:900; display:flex; flex-direction:column; gap:10px; }
+        .floating-btn { width:50px; height:50px; border-radius:50%; border:none; cursor:pointer; font-size:1.3rem; color:#fff; box-shadow:var(--shadow-md); transition:var(--transition); display:flex; align-items:center; justify-content:center; text-decoration:none; }
+        .floating-btn:hover { transform:scale(1.1); box-shadow:var(--shadow-lg); }
+        .floating-btn.whatsapp { background:#25D366; }
+        .floating-btn.telegram { background:#0088cc; }
+        .floating-btn.facebook { background:#1877F2; }
+        .floating-btn.scroll-top { background:var(--primary); display:none; }
+        .floating-btn.scroll-top.visible { display:flex; }
+
+        .chat-widget { position:fixed; bottom:90px; left:24px; z-index:950; font-family:var(--font); }
+        .chat-toggle-btn { width:58px; height:58px; border-radius:50%; background:linear-gradient(135deg, #1B5E20, #4CAF50); color:#fff; border:none; cursor:pointer; font-size:1.5rem; box-shadow:0 8px 30px rgba(27,94,32,0.4); transition:all 0.3s cubic-bezier(0.4,0,0.2,1); display:flex; align-items:center; justify-content:center; position:relative; animation:pulse-chat 2.5s infinite; }
+        @keyframes pulse-chat { 0%,100%{ box-shadow:0 0 0 0 rgba(27,94,32,0.5); } 50%{ box-shadow:0 0 0 20px rgba(27,94,32,0); } }
+        .chat-toggle-btn:hover { transform:scale(1.1); box-shadow:0 12px 40px rgba(27,94,32,0.55); }
+        .chat-toggle-btn .chat-badge { position:absolute; top:-6px; right:-6px; width:22px; height:22px; background:#ff1744; border-radius:50%; font-size:0.7rem; display:flex; align-items:center; justify-content:center; font-weight:700; border:2px solid #fff; animation:bounce-badge 0.6s ease; }
+        @keyframes bounce-badge { 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.4); } }
+        .chat-window { position:absolute; bottom:74px; left:0; width:400px; max-height:560px; background:var(--chat-surface); border-radius:20px; box-shadow:var(--chat-shadow); border:1px solid var(--glass-border); display:flex; flex-direction:column; overflow:hidden; opacity:0; visibility:hidden; transform:translateY(20px) scale(0.92); transition:all 0.35s cubic-bezier(0.4,0,0.2,1); pointer-events:none; }
+        .chat-window.open { opacity:1; visibility:visible; transform:translateY(0) scale(1); pointer-events:all; }
+        .chat-header { background:linear-gradient(135deg, #1B5E20, #388E3C); color:#fff; padding:16px 20px; display:flex; align-items:center; gap:12px; font-weight:600; font-size:0.95rem; }
+        .chat-header .chat-avatar { width:42px; height:42px; border-radius:50%; background:rgba(255,255,255,0.2); display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0; border:2px solid rgba(255,255,255,0.4); }
+        .chat-header .chat-header-info { flex:1; pointer-events:none; }
+        .chat-header .chat-status-dot { width:8px; height:8px; border-radius:50%; background:#69f0ae; animation:pulse-dot 2s infinite; display:inline-block; }
+        @keyframes pulse-dot { 0%,100%{ opacity:1; } 50%{ opacity:0.4; } }
+        .chat-header .chat-close { cursor:pointer; font-size:1.3rem; opacity:0.8; background:rgba(255,255,255,0.15); border:none; color:#fff; padding:8px; border-radius:50%; width:34px; height:34px; display:flex; align-items:center; justify-content:center; }
+        .chat-messages { flex:1; padding:16px; overflow-y:auto; max-height:350px; display:flex; flex-direction:column; gap:8px; background:var(--bg); scroll-behavior:smooth; -webkit-overflow-scrolling:touch; }
+        .chat-messages .msg { max-width:82%; padding:10px 15px; border-radius:18px; font-size:0.85rem; line-height:1.5; word-wrap:break-word; animation:msgIn 0.35s cubic-bezier(0.4,0,0.2,1); position:relative; pointer-events:none; }
+        @keyframes msgIn { from{ opacity:0; transform:translateY(12px) scale(0.95); } to{ opacity:1; transform:translateY(0) scale(1); } }
+        .msg.user-msg { background:var(--chat-bubble-user); color:#fff; align-self:flex-end; border-bottom-right-radius:6px; }
+        .msg.bot-msg { background:var(--chat-bubble-bot); color:var(--chat-text); align-self:flex-start; border-bottom-left-radius:6px; border:1px solid var(--border); }
+        .msg .msg-time { font-size:0.6rem; opacity:0.65; margin-top:5px; display:block; text-align:right; }
+        .chat-typing { padding:8px 20px; font-size:0.75rem; color:var(--text-secondary); font-style:italic; display:flex; align-items:center; gap:6px; background:var(--bg); pointer-events:none; }
+        .chat-typing .typing-dots span { width:6px; height:6px; border-radius:50%; background:var(--primary); animation:typingBounce 1.4s infinite ease-in-out; display:inline-block; }
+        .chat-typing .typing-dots span:nth-child(2) { animation-delay:0.2s; }
+        .chat-typing .typing-dots span:nth-child(3) { animation-delay:0.4s; }
+        @keyframes typingBounce { 0%,60%,100%{ transform:translateY(0); opacity:0.4; } 30%{ transform:translateY(-6px); opacity:1; } }
+        .chat-suggestions { display:flex; gap:6px; flex-wrap:wrap; padding:8px 16px; border-top:1px solid var(--border); background:var(--chat-surface); }
+        .chat-suggestion-chip { padding:6px 14px; border-radius:100px; border:1px solid var(--primary); background:transparent; color:var(--primary); cursor:pointer; font-size:0.72rem; font-weight:500; font-family:var(--font); transition:all 0.2s; white-space:nowrap; }
+        .chat-suggestion-chip:hover { background:var(--primary); color:#fff; }
+        .chat-input-area { display:flex; gap:8px; padding:10px 16px; border-top:1px solid var(--border); background:var(--chat-surface); align-items:center; }
+        .chat-input-area input { flex:1; padding:11px 16px; border-radius:100px; border:1.5px solid var(--border); font-family:var(--font); font-size:0.85rem; outline:none; background:var(--glass-bg); color:var(--chat-text); min-width:0; }
+        .chat-input-area button { width:42px; height:42px; border-radius:50%; background:linear-gradient(135deg, #1B5E20, #4CAF50); color:#fff; border:none; cursor:pointer; font-size:1rem; transition:all 0.3s; flex-shrink:0; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 15px rgba(27,94,32,0.3); }
+
+        .admin-dashboard { display:none; position:relative; z-index:1; padding:100px 24px 60px; max-width:1400px; margin:0 auto; }
+        .admin-dashboard.visible { display:block; }
+        .dashboard-cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:18px; margin-bottom:36px; }
+        .dash-card { background:var(--surface); border-radius:var(--radius-lg); padding:22px; border:1px solid var(--glass-border); box-shadow:var(--shadow-sm); backdrop-filter:var(--glass-blur); text-align:center; pointer-events:none; }
+        .dash-card .dash-icon { font-size:2rem; color:var(--primary); margin-bottom:8px; }
+        .dash-card .dash-value { font-size:2rem; font-weight:700; color:var(--text); }
+        .dash-card .dash-label { font-size:0.85rem; color:var(--text-secondary); }
+        .admin-section { background:var(--surface); border-radius:var(--radius-xl); padding:24px; margin-bottom:24px; border:1px solid var(--glass-border); box-shadow:var(--shadow-sm); backdrop-filter:var(--glass-blur); }
+        .admin-section h3 { margin-bottom:18px; font-weight:700; pointer-events:none; }
+        .admin-table { width:100%; border-collapse:collapse; font-size:0.85rem; }
+        .admin-table th, .admin-table td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--border); }
+        .admin-table th { font-weight:600; color:var(--text-secondary); font-size:0.78rem; text-transform:uppercase; pointer-events:none; }
+        .status-badge { padding:4px 12px; border-radius:100px; font-size:0.75rem; font-weight:600; white-space:nowrap; pointer-events:none; }
+        .status-badge.pending { background:#fff3cd; color:#856404; }
+        .status-badge.completed { background:#d4edda; color:#155724; }
+        .status-badge.in-progress { background:#cce5ff; color:#004085; }
+        .dark-mode .status-badge.pending { background:#3d3200; color:#ffc107; }
+        .dark-mode .status-badge.completed { background:#0d2e1a; color:#4caf50; }
+        .dark-mode .status-badge.in-progress { background:#001a33; color:#64b5f6; }
+
+        .visitor-counter { position:fixed; bottom:24px; left:24px; z-index:900; background:var(--glass-bg); backdrop-filter:var(--glass-blur); border:1px solid var(--glass-border); border-radius:100px; padding:10px 18px; font-size:0.85rem; font-weight:500; box-shadow:var(--shadow-sm); display:flex; align-items:center; gap:8px; color:var(--text); pointer-events:none; }
+        .visitor-counter .dot { width:10px; height:10px; border-radius:50%; background:#4CAF50; animation:pulse 2s infinite; }
+        @keyframes pulse { 0%,100%{ box-shadow:0 0 0 0 rgba(76,175,80,0.6); } 50%{ box-shadow:0 0 0 14px rgba(76,175,80,0); } }
+
+        .star-rating { display:flex; gap:4px; cursor:pointer; font-size:1.5rem; color:#ccc; }
+        .star-rating .star.filled { color:#f4b400; }
+
+        .fb-follow-wrap { display:flex; justify-content:center; align-items:center; gap:16px; flex-wrap:wrap; margin-top:20px; padding:20px; background:var(--glass-bg); border-radius:var(--radius-xl); border:1px solid var(--glass-border); backdrop-filter:var(--glass-blur); max-width:500px; margin-left:auto; margin-right:auto; }
+        .fb-follow-wrap .fb-icon-large { font-size:3rem; color:#1877F2; pointer-events:none; }
+
+        .offline-indicator { position:fixed; top:var(--nav-height); left:0; right:0; z-index:999; background:#ff9800; color:#fff; text-align:center; padding:8px; font-size:0.8rem; font-weight:600; display:none; transition:all 0.3s; }
+        .offline-indicator.show { display:block; animation:slideDown 0.3s ease; }
+        @keyframes slideDown { from{ transform:translateY(-100%); } to{ transform:translateY(0); } }
+
+        @media (max-width:900px) {
+            .nav-links { display:none; position:absolute; top:var(--nav-height); left:0; right:0; background:var(--surface-solid); flex-direction:column; padding:16px; gap:4px; border-bottom:1px solid var(--border); box-shadow:var(--shadow-md); z-index:999; }
+            .nav-links.open { display:flex; }
+            .hamburger { display:block; }
+            .hero { padding:110px 16px 50px; }
+            .portfolio-grid { grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:14px; }
+            .dashboard-cards { grid-template-columns:repeat(2, 1fr); }
+            .floating-buttons { bottom:14px; right:14px; gap:6px; }
+            .floating-btn { width:42px; height:42px; font-size:1.1rem; }
+            .modal { padding:20px; border-radius:var(--radius-lg); max-width:95vw; }
+            .chat-window { width:calc(100vw - 48px); max-width:360px; max-height:480px; left:-8px; bottom:68px; }
+            .chat-widget { bottom:75px; left:12px; }
+            .chat-toggle-btn { width:50px; height:50px; font-size:1.3rem; }
+            .visitor-counter { bottom:14px; left:14px; font-size:0.72rem; padding:8px 12px; }
+            .install-popup { max-width:92vw; border-radius:24px; }
+            .install-popup-header { padding:24px 16px 34px; }
+            .install-popup-body { padding:14px 16px 4px; }
+            .install-popup-actions { padding:6px 16px 18px; }
+            .install-popup-body .screenshot-preview { height:120px; }
+        }
+        @media (max-width:480px) {
+            .dashboard-cards { grid-template-columns:1fr; }
+            .hero h1 { font-size:1.8rem; }
+            .portfolio-grid { grid-template-columns:1fr; }
+            .chat-window { width:calc(100vw - 32px); max-width:320px; max-height:420px; left:-4px; bottom:64px; }
+            .install-popup { max-width:95vw; border-radius:20px; }
+            .install-popup-header { padding:20px 14px 30px; }
+            .install-popup-icon-wrap { width:60px; height:60px; border-radius:16px; }
+            .install-popup-body .screenshot-preview { height:100px; border-radius:12px; }
+            .install-popup-actions .btn-install { padding:12px 16px; font-size:0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="offline-indicator" id="offlineIndicator">⚠️ You are offline. Some features may be limited.</div>
+    <div class="toast-container" id="toastContainer"></div>
+
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-brand"><div class="logo-icon">S</div><span>SGWD</span></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="active" data-nav="home">Home</a></li>
+            <li><a href="#portfolio" data-nav="portfolio">Portfolio</a></li>
+            <li><a href="#services" data-nav="services">Services</a></li>
+            <li><a href="#reviews" data-nav="reviews">Reviews</a></li>
+            <li><a href="#contact" data-nav="contact">Contact</a></li>
+            <li><a href="#" id="adminNavLink" style="display:none;" data-nav="admin">Dashboard</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="dark-toggle" id="darkToggle" title="Toggle Dark Mode">🌓</button>
+            <button class="btn btn-outline btn-sm" id="loginBtn">Login</button>
+            <button class="btn btn-primary btn-sm" id="registerBtn">Register</button>
+            <button class="btn btn-glass btn-sm" id="logoutBtn" style="display:none;">Logout</button>
+            <button class="hamburger" id="hamburger">☰</button>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-badge">✨ Premium Freelance Services</div>
+        <h1>Sanowar <span class="highlight">Graphic & Web</span> Designer</h1>
+        <p>Professional graphic design and web development services. Crafting stunning visuals and powerful websites with cutting-edge design.</p>
+        <div class="hero-buttons">
+            <a href="#portfolio" class="btn btn-primary">View Portfolio</a>
+            <a href="#contact" class="btn btn-outline">Get In Touch</a>
+            <a href="https://wa.me/8801409583781" target="_blank" class="btn btn-glass">💬 WhatsApp</a>
+            <a href="https://www.facebook.com/share/17gbNmPsE6/" target="_blank" rel="noopener noreferrer" class="btn btn-fb-follow"><i class="fab fa-facebook"></i> Follow on Facebook</a>
+        </div>
+    </section>
+
+    <section class="section" id="portfolio">
+        <div class="section-header"><h2>Our Portfolio</h2><p>Explore our latest design works and creative projects</p></div>
+        <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="Search designs..."></div>
+        <div class="filter-pills" id="filterPills">
+            <button class="filter-pill active" data-category="all">All</button>
+            <button class="filter-pill" data-category="logo">Logo Design</button>
+            <button class="filter-pill" data-category="web">Web Design</button>
+            <button class="filter-pill" data-category="branding">Branding</button>
+            <button class="filter-pill" data-category="social">Social Media</button>
+            <button class="filter-pill" data-category="print">Print Design</button>
+        </div>
+        <div class="portfolio-grid" id="portfolioGrid"></div>
+        <div style="text-align:center;margin-top:24px;"><button class="btn btn-outline" id="loadMoreBtn">Load More Designs</button></div>
+    </section>
+
+    <section class="section" id="services">
+        <div class="section-header"><h2>Services</h2><p>Comprehensive design and development solutions</p></div>
+        <div class="portfolio-grid" style="grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));">
+            <div class="portfolio-card" style="cursor:default;"><div class="card-body" style="text-align:center;padding:28px;"><div style="font-size:3rem;color:var(--primary);margin-bottom:12px;pointer-events:none;">🎨</div><h3>Graphic Design</h3><p style="color:var(--text-secondary);font-size:0.9rem;pointer-events:none;">Logos, branding, social media graphics, and print materials.</p></div></div>
+            <div class="portfolio-card" style="cursor:default;"><div class="card-body" style="text-align:center;padding:28px;"><div style="font-size:3rem;color:var(--primary);margin-bottom:12px;pointer-events:none;">💻</div><h3>Web Development</h3><p style="color:var(--text-secondary);font-size:0.9rem;pointer-events:none;">Responsive websites, landing pages, and full-stack applications.</p></div></div>
+            <div class="portfolio-card" style="cursor:default;"><div class="card-body" style="text-align:center;padding:28px;"><div style="font-size:3rem;color:var(--primary);margin-bottom:12px;pointer-events:none;">📱</div><h3>UI/UX Design</h3><p style="color:var(--text-secondary);font-size:0.9rem;pointer-events:none;">User-centered interface design with modern aesthetics.</p></div></div>
+            <div class="portfolio-card" style="cursor:default;"><div class="card-body" style="text-align:center;padding:28px;"><div style="font-size:3rem;color:var(--primary);margin-bottom:12px;pointer-events:none;">🚀</div><h3>SEO & Optimization</h3><p style="color:var(--text-secondary);font-size:0.9rem;pointer-events:none;">Search engine optimization for better online visibility.</p></div></div>
+        </div>
+    </section>
+
+    <section class="section" id="reviews">
+        <div class="section-header"><h2>Client Reviews</h2><p>What our clients say about us</p></div>
+        <div class="portfolio-grid" id="reviewsGrid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));"></div>
+    </section>
+
+    <section class="section" id="contact">
+        <div class="section-header"><h2>Contact Us</h2><p>Get in touch via your preferred platform</p></div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;">
+            <a href="https://www.facebook.com/share/1QkfSJCyGS/" target="_blank" rel="noopener noreferrer" class="btn btn-glass" style="font-size:1rem;padding:14px 24px;"><i class="fab fa-facebook"></i> Facebook Profile</a>
+            <a href="https://www.facebook.com/share/17gbNmPsE6/" target="_blank" rel="noopener noreferrer" class="btn btn-glass" style="font-size:1rem;padding:14px 24px;"><i class="fab fa-facebook"></i> Official Page</a>
+            <a href="https://wa.me/8801409583781" target="_blank" rel="noopener noreferrer" class="btn btn-glass" style="font-size:1rem;padding:14px 24px;"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            <a href="https://t.me/sgwdtm" target="_blank" rel="noopener noreferrer" class="btn btn-glass" style="font-size:1rem;padding:14px 24px;"><i class="fab fa-telegram"></i> Telegram</a>
+        </div>
+        <div class="fb-follow-wrap" style="margin-top:28px;">
+            <i class="fab fa-facebook fb-icon-large"></i>
+            <div style="text-align:center;">
+                <p style="font-weight:600;margin-bottom:8px;pointer-events:none;">Follow Our Facebook Page</p>
+                <a href="https://www.facebook.com/share/17gbNmPsE6/" target="_blank" rel="noopener noreferrer" class="btn btn-fb-follow" style="font-size:1rem;padding:12px 24px;"><i class="fab fa-facebook"></i> Follow SGWD Page</a>
+                <p style="font-size:0.75rem;color:var(--text-secondary);margin-top:6px;pointer-events:none;">Stay updated with latest designs & offers</p>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align:center;padding:40px 24px;color:var(--text-secondary);font-size:0.85rem;position:relative;z-index:1;">
+        <p>&copy; 2026 Sanowar Graphic & Web Designer (SGWD). All rights reserved.</p>
+        <p style="font-size:0.7rem;margin-top:4px;">Content protected. Unauthorized copying or distribution is prohibited.</p>
+    </footer>
+
+    <!-- INSTALL POPUP -->
+    <div class="install-popup-overlay" id="installPopupOverlay">
+        <div class="install-popup" id="installPopup">
+            <button class="install-popup-close-x" id="installPopupCloseX" title="Close">✕</button>
+            <div class="install-popup-header">
+                <div class="install-popup-icon-wrap" id="installPopupIconWrap">
+                    <span class="icon-fallback" id="installPopupIconFallback">S</span>
+                </div>
+                <h3 id="installPopupAppName">SGWD</h3>
+                <div class="dev-name" id="installPopupDevName">Sanowar Graphic & Web Designer</div>
+            </div>
+            <div class="install-popup-body" id="installPopupBodyDefault">
+                <div class="rating-row">
+                    <span class="stars" id="installPopupStars">⭐⭐⭐⭐⭐</span>
+                    <span id="installPopupRatingText">5.0</span>
+                </div>
+                <div class="download-count" id="installPopupDownloads">📥 10K+ Downloads</div>
+                <div class="screenshot-preview" id="installPopupScreenshot">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400' viewBox='0 0 800 400'%3E%3Crect fill='%231B5E20' width='800' height='400'/%3E%3Ctext x='400' y='180' text-anchor='middle' fill='white' font-size='48' font-weight='bold'%3ESGWD Portfolio%3C/text%3E%3Ctext x='400' y='240' text-anchor='middle' fill='rgba(255,255,255,0.8)' font-size='24'%3EPremium Design Services%3C/text%3E%3C/svg%3E" alt="App Screenshot" id="installPopupScreenshotImg">
+                </div>
+                <p class="app-desc" id="installPopupDesc">Install this app on your device for the best experience. Fast, offline-ready, and full-screen like a native app.</p>
+            </div>
+            <div class="install-popup-body" id="installPopupBodyGuide" style="display:none;">
+                <h4 style="margin-bottom:8px;">📲 How to Install</h4>
+                <div class="install-guide-steps">
+                    <div class="step"><i class="fas fa-ellipsis-v"></i><span>Tap <strong>⋮</strong> (Chrome) or <strong>Share</strong> (Safari)</span></div>
+                    <div class="step"><i class="fas fa-plus-square"></i><span>Select <strong>"Add to Home Screen"</strong></span></div>
+                    <div class="step"><i class="fas fa-check-circle"></i><span>Tap <strong>Add</strong> – done! 🎉</span></div>
+                </div>
+                <p style="font-size:0.75rem;color:var(--text-secondary);">You'll get a full‑screen app with quick access.</p>
+            </div>
+            <div class="install-popup-actions" id="installPopupActionsDefault">
+                <button class="btn-install" id="installPopupInstallBtn"><i class="fas fa-download"></i> Install App</button>
+                <button class="btn-cancel" id="installPopupCancelBtn">Not Now</button>
+            </div>
+            <div class="install-popup-actions" id="installPopupActionsGuide" style="display:none;">
+                <button class="btn-install" id="installPopupGuideOkBtn">Got It</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="install-success-overlay" id="installSuccessOverlay">
+        <div class="install-success-card">
+            <div class="success-icon">✅</div>
+            <h3>App Installed Successfully!</h3>
+            <p id="installSuccessMsg">SGWD is now on your home screen. Enjoy the full-screen experience!</p>
+            <button class="btn-ok" id="installSuccessOkBtn">Got It</button>
+        </div>
+    </div>
+
+    <div class="update-popup-overlay" id="updatePopupOverlay">
+        <div class="update-popup-card">
+            <div class="update-icon">🔄</div>
+            <h3>Update Available</h3>
+            <p id="updatePopupMsg">A new version of the app is available. Update for the latest features.</p>
+            <button class="btn-update" id="updatePopupUpdateBtn">Update Now</button>
+            <button class="btn-later" id="updatePopupLaterBtn">Remind Later</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="orderModalOverlay">
+        <div class="modal" id="orderModal">
+            <button class="close-modal" id="closeOrderModal">✕</button>
+            <h3>📋 Order Design</h3>
+            <form id="orderForm">
+                <div class="form-group"><label>Full Name *</label><input type="text" id="orderFullName" required></div>
+                <div class="form-group"><label>Email Address *</label><input type="email" id="orderEmail" required></div>
+                <div class="form-group"><label>Phone Number</label><input type="tel" id="orderPhone"></div>
+                <div class="form-group"><label>WhatsApp Number *</label><input type="tel" id="orderWhatsApp" required></div>
+                <div class="form-group"><label>Design Name</label><input type="text" id="orderDesignName" readonly></div>
+                <div class="form-group"><label>Design Category</label><input type="text" id="orderDesignCategory" readonly></div>
+                <div class="form-group"><label>Budget (USD)</label><input type="number" id="orderBudget" placeholder="e.g. 100"></div>
+                <div class="form-group"><label>Project Details</label><textarea id="orderDetails" placeholder="Describe your project..."></textarea></div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Submit Order</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="authModalOverlay">
+        <div class="modal" id="authModal">
+            <button class="close-modal" id="closeAuthModal">✕</button>
+            <h3 id="authModalTitle">Login</h3>
+            <form id="authForm">
+                <div class="form-group"><label>Email</label><input type="email" id="authEmail" required></div>
+                <div class="form-group"><label>Password</label><input type="password" id="authPassword" required minlength="6"></div>
+                <div class="form-group" id="authNameGroup" style="display:none;"><label>Full Name</label><input type="text" id="authName"></div>
+                <button type="submit" class="btn btn-primary" style="width:100%;" id="authSubmitBtn">Login</button>
+                <p style="text-align:center;margin-top:12px;font-size:0.85rem;">
+                    <span id="authToggleText">Don't have an account?</span>
+                    <a href="#" id="authToggleLink" style="color:var(--primary);font-weight:600;">Register</a>
+                </p>
+                <button type="button" class="btn btn-outline" style="width:100%;margin-top:8px;" id="googleLoginBtn"><i class="fab fa-google"></i> Continue with Google</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="zoom-modal" id="zoomModal">
+        <span class="close-zoom" id="closeZoom">✕</span>
+        <span class="zoom-watermark">SGWD ©</span>
+        <img src="" alt="Zoomed Design" id="zoomImage">
+    </div>
+
+    <div class="chat-widget" id="chatWidget">
+        <button class="chat-toggle-btn" id="chatToggleBtn" title="Chat with us!"><i class="fas fa-headset"></i><span class="chat-badge" id="chatBadge" style="display:none;">1</span></button>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <div class="chat-avatar"><i class="fas fa-robot" style="font-size:1.4rem;"></i></div>
+                <div class="chat-header-info"><div class="chat-name">SGWD Assistant</div><div class="chat-status"><span class="chat-status-dot"></span> Online - Replies instantly</div></div>
+                <button class="chat-close" id="chatClose">✕</button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="msg bot-msg">👋 <strong>Hello!</strong> I'm the SGWD virtual assistant. Ask me anything about our <strong>services, pricing, portfolio, contact info,</strong> or about <strong>Sanowar</strong>. I can respond in both <strong>English</strong> and <strong>Bangla</strong>! বাংলাতেও কথা বলতে পারি। 😊<span class="msg-time">Just now</span></div>
+            </div>
+            <div class="chat-suggestions" id="chatSuggestions">
+                <button class="chat-suggestion-chip" data-query="What services do you offer?">🛠️ Services</button>
+                <button class="chat-suggestion-chip" data-query="What are your prices?">💰 Pricing</button>
+                <button class="chat-suggestion-chip" data-query="How can I contact you?">📞 Contact</button>
+                <button class="chat-suggestion-chip" data-query="Who is Sanowar?">👨‍💻 About Sanowar</button>
+                <button class="chat-suggestion-chip" data-query="আপনার সেবা কি কি?">🇧🇩 বাংলা</button>
+            </div>
+            <div class="chat-typing" id="chatTyping" style="display:none;"><span>SGWD is typing</span><div class="typing-dots"><span></span><span></span><span></span></div></div>
+            <div class="chat-input-area"><input type="text" id="chatInput" placeholder="Type your message here..."><button id="chatSendBtn"><i class="fas fa-paper-plane"></i></button></div>
+        </div>
+    </div>
+
+    <!-- ================= ADMIN DASHBOARD (reordered) ================= -->
+    <div class="admin-dashboard" id="adminDashboard">
+        <h2 style="text-align:center;margin-bottom:28px;">🛡️ Admin Dashboard</h2>
+        <!-- Summary Cards -->
+        <div class="dashboard-cards" id="dashboardCards">
+            <div class="dash-card"><div class="dash-icon">👥</div><div class="dash-value" id="dashTotalUsers">0</div><div class="dash-label">Total Users</div></div>
+            <div class="dash-card"><div class="dash-icon">📦</div><div class="dash-value" id="dashTotalOrders">0</div><div class="dash-label">Total Orders</div></div>
+            <div class="dash-card"><div class="dash-icon">⏳</div><div class="dash-value" id="dashPendingOrders">0</div><div class="dash-label">Pending Orders</div></div>
+            <div class="dash-card"><div class="dash-icon">✅</div><div class="dash-value" id="dashCompletedOrders">0</div><div class="dash-label">Completed Orders</div></div>
+            <div class="dash-card"><div class="dash-icon">🖼️</div><div class="dash-value" id="dashTotalPortfolio">0</div><div class="dash-label">Total Portfolio</div></div>
+            <div class="dash-card"><div class="dash-icon">⭐</div><div class="dash-value" id="dashTotalReviews">0</div><div class="dash-label">Total Reviews</div></div>
+            <div class="dash-card"><div class="dash-icon">💬</div><div class="dash-value" id="dashTotalChats">0</div><div class="dash-label">Chat Messages</div></div>
+            <div class="dash-card"><div class="dash-icon">📲</div><div class="dash-value" id="dashAppInstalls">0</div><div class="dash-label">App Installs</div></div>
+        </div>
+
+        <!-- Portfolio Management (NOW AT THE TOP) -->
+        <div class="admin-section" id="portfolioAdminSection">
+            <h3 id="portfolioFormTitle">➕ Add Portfolio Item</h3>
+            <form id="addPortfolioForm" style="display:grid;gap:12px;grid-template-columns:1fr 1fr;">
+                <input type="hidden" id="pfEditingId" value="">
+                <div class="form-group" style="grid-column:1/-1;"><label>Image URL *</label><input type="url" id="pfImageUrl" required placeholder="https://example.com/image.jpg"></div>
+                <div class="form-group"><label>Title *</label><input type="text" id="pfTitle" required placeholder="Design title"></div>
+                <div class="form-group"><label>Price (USD) *</label><input type="number" id="pfPrice" required placeholder="e.g. 150"></div>
+                <div class="form-group"><label>Category</label><select id="pfCategory"><option value="logo">Logo Design</option><option value="web">Web Design</option><option value="branding">Branding</option><option value="social">Social Media</option><option value="print">Print Design</option></select></div>
+                <div class="form-group"><label>Website URL</label><input type="url" id="pfWebsiteUrl" placeholder="https://example-website.com"></div>
+                <div class="form-group"><label>Creator Name</label><input type="text" id="pfCreatorName" placeholder="Sanowar" value="Sanowar"></div>
+                <div class="form-group" style="grid-column:1/-1;"><label>Description</label><textarea id="pfDescription" rows="2" placeholder="Brief description..."></textarea></div>
+                <div class="form-group" style="grid-column:1/-1;"><label>Tags (comma separated)</label><input type="text" id="pfTags" placeholder="e.g. modern, clean, corporate"></div>
+                <button type="submit" class="btn btn-primary" style="grid-column:1/-1;" id="pfSubmitBtn">Add Portfolio</button>
+                <button type="button" class="btn btn-outline" style="grid-column:1/-1;display:none;" id="pfCancelEditBtn">Cancel Edit</button>
+            </form>
+        </div>
+        <div class="admin-section"><h3>📂 Manage Portfolio Items</h3><div style="overflow-x:auto;"><table class="admin-table" id="adminPortfolioTable"><thead><tr><th>Img</th><th>Title</th><th>Price</th><th>Category</th><th>Created</th><th>Likes</th><th>Actions</th></tr></thead><tbody id="adminPortfolioTbody"></tbody></table></div></div>
+
+        <!-- Reviews Management -->
+        <div class="admin-section" id="reviewAdminSection">
+            <h3 id="reviewFormTitle">➕ Add Review</h3>
+            <form id="addReviewForm" style="display:grid;gap:12px;grid-template-columns:1fr 1fr;">
+                <input type="hidden" id="rvEditingId" value="">
+                <div class="form-group"><label>Client Name *</label><input type="text" id="rvName" required placeholder="Client name"></div>
+                <div class="form-group"><label>Rating (1-5)</label><select id="rvRating"><option value="5">5 - Excellent</option><option value="4">4 - Very Good</option><option value="3">3 - Good</option><option value="2">2 - Fair</option><option value="1">1 - Poor</option></select></div>
+                <div class="form-group" style="grid-column:1/-1;"><label>Comment *</label><textarea id="rvComment" rows="3" required placeholder="Client review comment..."></textarea></div>
+                <div class="form-group"><label>Date</label><input type="date" id="rvDate"></div>
+                <button type="submit" class="btn btn-primary" style="grid-column:1/-1;" id="rvSubmitBtn">Add Review</button>
+                <button type="button" class="btn btn-outline" style="grid-column:1/-1;display:none;" id="rvCancelEditBtn">Cancel Edit</button>
+            </form>
+        </div>
+        <div class="admin-section"><h3>⭐ Manage Reviews</h3><div style="overflow-x:auto;"><table class="admin-table" id="adminReviewsTable"><thead><tr><th>Client</th><th>Rating</th><th>Comment</th><th>Date</th><th>Actions</th></tr></thead><tbody id="adminReviewsTbody"></tbody></table></div></div>
+
+        <!-- App Settings -->
+        <div class="admin-section">
+            <h3>📱 App Installation Settings (PWA)</h3>
+            <p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:16px;">Control how your app appears when users install it. Changes reflect for new installs & updates.</p>
+            <form id="appSettingsForm" style="display:grid;gap:14px;grid-template-columns:1fr 1fr;">
+                <div class="form-group"><label>App Name *</label><input type="text" id="appSettingName" required placeholder="SGWD"></div>
+                <div class="form-group"><label>Short Name *</label><input type="text" id="appSettingShortName" required placeholder="SGWD"></div>
+                <div class="form-group" style="grid-column:1/-1;"><label>App Description</label><textarea id="appSettingDescription" rows="2" placeholder="Premium freelance graphic & web design services..."></textarea></div>
+                <div class="form-group"><label>App Icon URL (512x512 recommended)</label><input type="url" id="appSettingIconUrl" placeholder="https://example.com/icon-512.png"></div>
+                <div class="form-group"><label>App Logo URL</label><input type="url" id="appSettingLogoUrl" placeholder="https://example.com/logo.png"></div>
+                <div class="form-group"><label>Rating (1-5)</label><input type="number" id="appSettingRating" min="1" max="5" step="0.1" value="5" placeholder="5.0"></div>
+                <div class="form-group"><label>Download Count Display</label><input type="text" id="appSettingDownloads" placeholder="10K+ Downloads" value="10K+ Downloads"></div>
+                <div class="form-group"><label>Developer Name</label><input type="text" id="appSettingDevName" placeholder="Sanowar Graphic & Web Designer" value="Sanowar Graphic & Web Designer"></div>
+                <div class="form-group"><label>Screenshot URL (for install popup)</label><input type="url" id="appSettingScreenshotUrl" placeholder="https://example.com/screenshot.jpg"></div>
+                <div class="form-group"><label>App Version</label><input type="text" id="appSettingVersion" placeholder="1.0.0" value="1.0.0"></div>
+                <div class="form-group"><label>Theme Color</label><input type="color" id="appSettingThemeColor" value="#1B5E20" style="height:44px;cursor:pointer;"></div>
+                <div class="form-group"><label>Background Color</label><input type="color" id="appSettingBgColor" value="#ffffff" style="height:44px;cursor:pointer;"></div>
+                <button type="submit" class="btn btn-primary" style="grid-column:1/-1;">💾 Save App Settings & Update Manifest</button>
+                <button type="button" class="btn btn-outline" style="grid-column:1/-1;" id="appSettingsResetBtn">🔄 Reset to Default</button>
+            </form>
+            <div style="margin-top:14px;padding:12px;background:var(--glass-bg);border-radius:12px;border:1px solid var(--border);">
+                <strong style="font-size:0.85rem;">📋 Current Manifest Preview:</strong>
+                <pre id="manifestPreview" style="font-size:0.7rem;margin-top:8px;max-height:200px;overflow:auto;background:var(--bg);padding:10px;border-radius:8px;color:var(--text);">Loading...</pre>
+            </div>
+        </div>
+
+        <!-- Admin Profile & Orders & Chats -->
+        <div class="admin-section">
+            <h3>👤 Admin Profile</h3>
+            <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+                <div style="width:60px;height:60px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.5rem;font-weight:700;pointer-events:none;">S</div>
+                <div><strong>Sanowar Graphic & Web Designer</strong>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+                        <a href="https://www.facebook.com/share/1QkfSJCyGS/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-glass">FB Profile</a>
+                        <a href="https://www.facebook.com/share/17gbNmPsE6/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-glass">FB Page</a>
+                        <a href="https://wa.me/8801409583781" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-glass">WhatsApp</a>
+                        <a href="https://t.me/sgwdtm" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-glass">Telegram</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="admin-section"><h3>📋 Recent Orders</h3><div style="overflow-x:auto;"><table class="admin-table" id="adminOrdersTable"><thead><tr><th>Customer</th><th>Design</th><th>Budget</th><th>Status</th><th>Date</th><th>Action</th></tr></thead><tbody id="adminOrdersTbody"></tbody></table></div></div>
+        <div class="admin-section"><h3>💬 Chat History</h3><div style="overflow-x:auto;max-height:400px;overflow-y:auto;" id="adminChatHistory"><p style="color:var(--text-secondary);">No chat messages yet.</p></div><button class="btn btn-danger btn-sm" id="clearChatsBtn" style="margin-top:12px;">🗑️ Clear All Chats</button></div>
+    </div>
+
+    <div class="floating-buttons">
+        <a href="https://wa.me/8801409583781" target="_blank" rel="noopener noreferrer" class="floating-btn whatsapp" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://t.me/sgwdtm" target="_blank" rel="noopener noreferrer" class="floating-btn telegram" title="Contact on Telegram"><i class="fab fa-telegram"></i></a>
+        <a href="https://www.facebook.com/share/17gbNmPsE6/" target="_blank" rel="noopener noreferrer" class="floating-btn facebook" title="Follow on Facebook"><i class="fab fa-facebook"></i></a>
+        <button class="floating-btn scroll-top" id="scrollTopBtn" title="Back to Top">↑</button>
+    </div>
+
+    <div class="visitor-counter" id="visitorCounter"><div class="dot"></div><span>Live Visitors: <strong id="liveCount">1</strong></span></div>
+
+    <script>
+        (function() {
+            // Firebase config (replace with your own if needed)
+            const firebaseConfig = {
+                apiKey: "AIzaSyBRUd0gTQa5BS1Q_pfwbdHdpEbzHJi4w8Q",
+                authDomain: "sanowar-graphic-web-designer.firebaseapp.com",
+                projectId: "sanowar-graphic-web-designer",
+                storageBucket: "sanowar-graphic-web-designer.firebasestorage.app",
+                messagingSenderId: "538306495349",
+                appId: "1:538306495349:web:8e27dcb8ba385dd782c93c",
+                measurementId: "G-62ECV9DYTJ"
+            };
+            const TELEGRAM_BOT_TOKEN = 'YOUR_BOT_TOKEN_HERE';
+            const TELEGRAM_CHAT_ID = 'YOUR_CHAT_ID_HERE';
+            const TELEGRAM_ENABLED = false;
+            const ADMIN_EMAIL = 'sgwdtm@gmail.com';
+            const ADMIN_PASSWORD = 'sgwd2928';
+
+            let db, auth, firebaseInitialized = false;
+            try {
+                firebase.initializeApp(firebaseConfig);
+                db = firebase.firestore();
+                auth = firebase.auth();
+                firebaseInitialized = true;
+            } catch(e) { console.warn('Firebase demo mode'); }
+
+            // Shorthand
+            const $ = id => document.getElementById(id);
+            const $$ = selector => document.querySelectorAll(selector);
+
+            // ---------- APP SETTINGS ----------
+            const DEFAULT_APP_SETTINGS = {
+                name: 'Sanowar Graphic & Web Designer',
+                shortName: 'SGWD',
+                description: 'Premium freelance graphic design and web development services.',
+                iconUrl: '',
+                logoUrl: '',
+                rating: 5,
+                downloads: '10K+ Downloads',
+                devName: 'Sanowar Graphic & Web Designer',
+                screenshotUrl: '',
+                version: '1.0.0',
+                themeColor: '#1B5E20',
+                bgColor: '#ffffff'
+            };
+            let appSettings = { ...DEFAULT_APP_SETTINGS };
+            let deferredPrompt = null;
+            let appInstalled = (window.matchMedia('(display-mode: standalone)').matches) || localStorage.getItem('sgwd-app-installed') === 'true';
+            let appInstallCount = parseInt(localStorage.getItem('sgwd-app-install-count') || '0');
+
+            function loadSettings() {
+                const saved = localStorage.getItem('sgwd-app-settings');
+                if (saved) try { appSettings = { ...DEFAULT_APP_SETTINGS, ...JSON.parse(saved) }; } catch(e) {}
+                if (firebaseInitialized && db) {
+                    db.collection('settings').doc('appConfig').get().then(doc => {
+                        if (doc.exists) {
+                            appSettings = { ...DEFAULT_APP_SETTINGS, ...doc.data() };
+                            localStorage.setItem('sgwd-app-settings', JSON.stringify(appSettings));
+                        }
+                        updateManifest(); updateInstallPopupContent(); updateMetaTags();
+                    });
+                } else {
+                    updateManifest(); updateInstallPopupContent(); updateMetaTags();
+                }
+                populateAppSettingsForm();
+            }
+
+            function saveSettings(newData) {
+                appSettings = { ...appSettings, ...newData };
+                localStorage.setItem('sgwd-app-settings', JSON.stringify(appSettings));
+                if (firebaseInitialized && db) {
+                    db.collection('settings').doc('appConfig').set(appSettings, { merge: true });
+                }
+                updateManifest(); updateInstallPopupContent(); updateMetaTags(); populateAppSettingsForm();
+            }
+
+            function populateAppSettingsForm() {
+                const map = { name:'appSettingName', shortName:'appSettingShortName', description:'appSettingDescription', iconUrl:'appSettingIconUrl', logoUrl:'appSettingLogoUrl', rating:'appSettingRating', downloads:'appSettingDownloads', devName:'appSettingDevName', screenshotUrl:'appSettingScreenshotUrl', version:'appSettingVersion', themeColor:'appSettingThemeColor', bgColor:'appSettingBgColor' };
+                for (let [key, id] of Object.entries(map)) { const el = $(id); if (el) el.value = appSettings[key] || ''; }
+                updateManifestPreview();
+            }
+
+            function updateMetaTags() {
+                document.querySelector('meta[name="theme-color"]').content = appSettings.themeColor;
+                document.querySelector('meta[name="apple-mobile-web-app-title"]').content = appSettings.shortName;
+                document.querySelector('meta[name="application-name"]').content = appSettings.shortName;
+                document.title = appSettings.name + ' | Premium Portfolio';
+                const icon = $('appleTouchIcon');
+                if (icon && appSettings.iconUrl) icon.href = appSettings.iconUrl;
+            }
+
+            function updateManifest() {
+                const manifest = {
+                    name: appSettings.name, short_name: appSettings.shortName, description: appSettings.description,
+                    start_url: '.', display: 'standalone', orientation: 'any',
+                    background_color: appSettings.bgColor, theme_color: appSettings.themeColor,
+                    icons: appSettings.iconUrl ? [{ src: appSettings.iconUrl, sizes: '192x192 512x512', type: 'image/png', purpose: 'any maskable' }]
+                        : [{ src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192' viewBox='0 0 192 192'%3E%3Crect fill='%231B5E20' width='192' height='192' rx='32'/%3E%3Ctext x='96' y='120' text-anchor='middle' fill='white' font-size='90'%3ES%3C/text%3E%3C/svg%3E", sizes:'192x192', type:'image/svg+xml' }]
+                };
+                const blob = new Blob([JSON.stringify(manifest)], { type:'application/json' });
+                $('dynamicManifest').href = URL.createObjectURL(blob);
+                updateManifestPreview();
+            }
+
+            function updateManifestPreview() {
+                const preview = $('manifestPreview');
+                if (!preview) return;
+                preview.textContent = JSON.stringify({ name:appSettings.name, short_name:appSettings.shortName, theme_color:appSettings.themeColor, background_color:appSettings.bgColor, version:appSettings.version }, null, 2);
+            }
+
+            function updateInstallPopupContent() {
+                $('installPopupAppName').textContent = appSettings.shortName;
+                $('installPopupDevName').textContent = appSettings.devName;
+                $('installPopupDesc').textContent = appSettings.description;
+                $('installPopupDownloads').textContent = '📥 ' + appSettings.downloads;
+                const rating = parseFloat(appSettings.rating) || 5;
+                let stars = ''; for (let i=0; i<5; i++) stars += (i < Math.floor(rating) || (i === Math.floor(rating) && rating%1>=0.5)) ? '⭐' : '☆';
+                $('installPopupStars').textContent = stars;
+                $('installPopupRatingText').textContent = rating.toFixed(1);
+                const iconWrap = $('installPopupIconWrap'), fallback = $('installPopupIconFallback');
+                if (iconWrap && appSettings.iconUrl) {
+                    let img = iconWrap.querySelector('img');
+                    if (!img) { img = document.createElement('img'); iconWrap.prepend(img); }
+                    img.src = appSettings.iconUrl; img.style.display=''; img.onerror = ()=> { img.style.display='none'; if(fallback) fallback.style.display='block'; };
+                    if(fallback) fallback.style.display='none';
+                } else if (iconWrap && fallback) { fallback.style.display='block'; const old = iconWrap.querySelector('img'); if(old) old.remove(); }
+                const ssImg = $('installPopupScreenshotImg');
+                if (ssImg && appSettings.screenshotUrl) { ssImg.src = appSettings.screenshotUrl; ssImg.onerror = ()=> ssImg.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect fill='%231B5E20' width='800' height='400'/%3E%3Ctext x='400' y='200' text-anchor='middle' fill='white' font-size='48'%3ESGWD%3C/text%3E%3C/svg%3E"; }
+                $('installSuccessMsg').textContent = appSettings.shortName + ' is now on your home screen.';
+            }
+
+            // ---------- INSTALL POPUP (Play Store style) ----------
+            function showInstallPopup() {
+                if (appInstalled) return;
+                setTimeout(() => { updateInstallPopupContent(); $('installPopupOverlay').classList.add('active'); }, 2000);
+            }
+
+            function hideInstallPopup() { $('installPopupOverlay').classList.remove('active'); }
+
+            $('installPopupInstallBtn')?.addEventListener('click', async () => {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    const { outcome } = await deferredPrompt.userChoice;
+                    deferredPrompt = null;
+                    if (outcome === 'accepted') {
+                        appInstalled = true; appInstallCount++;
+                        localStorage.setItem('sgwd-app-installed', 'true');
+                        localStorage.setItem('sgwd-app-install-count', appInstallCount);
+                        hideInstallPopup();
+                        $('installSuccessOverlay').classList.add('active');
+                        setTimeout(() => $('installSuccessOverlay').classList.remove('active'), 4000);
+                        $('dashAppInstalls') && ($('dashAppInstalls').textContent = appInstallCount);
+                        if (firebaseInitialized && db) db.collection('settings').doc('appConfig').update({ installCount: firebase.firestore.FieldValue.increment(1) });
+                    } else hideInstallPopup();
+                } else {
+                    // Show guide instead of just toast
+                    $('installPopupBodyDefault').style.display = 'none';
+                    $('installPopupBodyGuide').style.display = 'block';
+                    $('installPopupActionsDefault').style.display = 'none';
+                    $('installPopupActionsGuide').style.display = 'flex';
+                }
+            });
+
+            $('installPopupGuideOkBtn')?.addEventListener('click', () => {
+                hideInstallPopup();
+                // Reset to default views for next time
+                $('installPopupBodyDefault').style.display = '';
+                $('installPopupBodyGuide').style.display = 'none';
+                $('installPopupActionsDefault').style.display = '';
+                $('installPopupActionsGuide').style.display = 'none';
+            });
+
+            $('installPopupCancelBtn')?.addEventListener('click', hideInstallPopup);
+            $('installPopupCloseX')?.addEventListener('click', hideInstallPopup);
+            $('installPopupOverlay')?.addEventListener('click', e => { if(e.target === $('installPopupOverlay')) hideInstallPopup(); });
+            $('installSuccessOkBtn')?.addEventListener('click', () => $('installSuccessOverlay').classList.remove('active'));
+            $('installSuccessOverlay')?.addEventListener('click', e => { if(e.target === e.currentTarget) e.currentTarget.classList.remove('active'); });
+
+            window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
+            window.addEventListener('appinstalled', () => {
+                appInstalled = true; appInstallCount++;
+                localStorage.setItem('sgwd-app-installed', 'true');
+                localStorage.setItem('sgwd-app-install-count', appInstallCount);
+                hideInstallPopup();
+                $('installSuccessOverlay').classList.add('active');
+                setTimeout(() => $('installSuccessOverlay').classList.remove('active'), 4000);
+                if (firebaseInitialized && db) db.collection('settings').doc('appConfig').update({ installCount: firebase.firestore.FieldValue.increment(1) });
+            });
+
+            // ---------- TOAST ----------
+            function showToast(msg, type='info') {
+                const container = $('toastContainer');
+                const toast = document.createElement('div');
+                toast.className = `toast ${type}`;
+                toast.textContent = msg;
+                container.appendChild(toast);
+                setTimeout(() => { toast.style.opacity='0'; toast.style.transition='0.3s'; }, 3500);
+                setTimeout(() => toast.remove(), 4000);
+            }
+
+            // Dark mode
+            const darkToggle = $('darkToggle');
+            if (localStorage.getItem('sgwd-theme') === 'dark') document.body.classList.add('dark-mode');
+            darkToggle?.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+                const isDark = document.body.classList.contains('dark-mode');
+                localStorage.setItem('sgwd-theme', isDark ? 'dark' : 'light');
+                darkToggle.textContent = isDark ? '☀️' : '🌓';
+            });
+            darkToggle.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌓';
+
+            // Navigation
+            const navbar = $('navbar'), navLinks = $('navLinks'), hamburger = $('hamburger'), scrollTopBtn = $('scrollTopBtn');
+            hamburger?.addEventListener('click', () => navLinks.classList.toggle('open'));
+            document.addEventListener('click', e => { if (!navbar.contains(e.target) && navLinks.classList.contains('open')) navLinks.classList.remove('open'); });
+            window.addEventListener('scroll', () => {
+                navbar.classList.toggle('scrolled', window.scrollY > 50);
+                scrollTopBtn.classList.toggle('visible', window.scrollY > 500);
+            }, { passive:true });
+            scrollTopBtn?.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+
+            let currentUser = null, isAdmin = false;
+            const adminDashboard = $('adminDashboard'), adminNavLink = $('adminNavLink');
+
+            document.querySelectorAll('.nav-links a[data-nav]').forEach(link => {
+                link.addEventListener('click', function() {
+                    document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    navLinks.classList.remove('open');
+                    const target = this.dataset.nav;
+                    if (target === 'admin') {
+                        if (!isAdmin) { showToast('Please login as admin first!', 'error'); return; }
+                        adminDashboard.classList.add('visible');
+                        adminDashboard.scrollIntoView({ behavior:'smooth' });
+                        refreshAdminDashboard();
+                    } else {
+                        adminDashboard.classList.remove('visible');
+                        if (target === 'home') window.scrollTo({ top:0, behavior:'smooth' });
+                        else $(target)?.scrollIntoView({ behavior:'smooth' });
+                    }
+                });
+            });
+
+            // Auth
+            function openAuthModal(mode) {
+                authMode = mode;
+                $('authModalTitle').textContent = mode === 'register' ? 'Register' : 'Login';
+                $('authSubmitBtn').textContent = mode === 'register' ? 'Register' : 'Login';
+                $('authToggleText').textContent = mode === 'register' ? 'Already have an account?' : "Don't have an account?";
+                $('authToggleLink').textContent = mode === 'register' ? 'Login' : 'Register';
+                $('authNameGroup').style.display = mode === 'register' ? 'block' : 'none';
+                $('authModalOverlay').classList.add('active');
+            }
+            function closeAuthModal() { $('authModalOverlay').classList.remove('active'); $('authForm').reset(); }
+            $('loginBtn')?.addEventListener('click', () => openAuthModal('login'));
+            $('registerBtn')?.addEventListener('click', () => openAuthModal('register'));
+            $('closeAuthModal')?.addEventListener('click', closeAuthModal);
+            $('authModalOverlay')?.addEventListener('click', e => { if(e.target === e.currentTarget) closeAuthModal(); });
+            $('authToggleLink')?.addEventListener('click', e => { e.preventDefault(); openAuthModal(authMode === 'login' ? 'register' : 'login'); });
+            $('authForm')?.addEventListener('submit', async e => {
+                e.preventDefault();
+                const email = $('authEmail').value.trim(), password = $('authPassword').value.trim(), name = $('authName')?.value.trim() || '';
+                if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+                    currentUser = { uid:'admin-hardcoded', email:ADMIN_EMAIL, displayName:'Sanowar Admin' }; isAdmin = true;
+                    updateUIForUser(); closeAuthModal(); adminDashboard.classList.add('visible'); adminDashboard.scrollIntoView({ behavior:'smooth' }); refreshAdminDashboard(); showToast('✅ Admin login successful!', 'success'); return;
+                }
+                if (!firebaseInitialized) { showToast('Firebase not configured.', 'info'); return; }
+                try {
+                    if (authMode === 'register') {
+                        const cred = await auth.createUserWithEmailAndPassword(email, password);
+                        await cred.user.updateProfile({ displayName: name });
+                        await db.collection('users').doc(cred.user.uid).set({ email, displayName: name, createdAt: firebase.firestore.FieldValue.serverTimestamp(), role:'user' });
+                        currentUser = cred.user;
+                    } else {
+                        const cred = await auth.signInWithEmailAndPassword(email, password);
+                        currentUser = cred.user;
+                    }
+                    await checkAdminStatus(); updateUIForUser(); closeAuthModal(); showToast('Login successful!', 'success');
+                } catch(err) { showToast('Error: ' + err.message, 'error'); }
+            });
+
+            $('googleLoginBtn')?.addEventListener('click', async () => {
+                if (!firebaseInitialized) { showToast('Firebase not configured.', 'info'); return; }
+                try {
+                    const provider = new firebase.auth.GoogleAuthProvider();
+                    const cred = await auth.signInWithPopup(provider);
+                    currentUser = cred.user;
+                    await db.collection('users').doc(cred.user.uid).set({ email:cred.user.email, displayName:cred.user.displayName, createdAt: firebase.firestore.FieldValue.serverTimestamp(), role:'user' }, { merge:true });
+                    await checkAdminStatus(); updateUIForUser(); closeAuthModal(); showToast('Google login successful!', 'success');
+                } catch(err) { showToast('Error: ' + err.message, 'error'); }
+            });
+
+            $('logoutBtn')?.addEventListener('click', async () => {
+                if (firebaseInitialized && auth.currentUser) await auth.signOut();
+                currentUser = null; isAdmin = false; updateUIForUser(); adminDashboard.classList.remove('visible'); showToast('Logged out.', 'info');
+            });
+
+            async function checkAdminStatus() {
+                if (currentUser?.email === ADMIN_EMAIL) { isAdmin = true; return; }
+                if (!currentUser || !firebaseInitialized) { isAdmin = (currentUser?.email === ADMIN_EMAIL); return; }
+                try { const doc = await db.collection('admins').doc(currentUser.uid).get(); isAdmin = doc.exists || currentUser.email === ADMIN_EMAIL; } catch(e) { isAdmin = (currentUser?.email === ADMIN_EMAIL); }
+            }
+
+            function updateUIForUser() {
+                $('loginBtn').style.display = currentUser ? 'none' : 'inline-flex';
+                $('registerBtn').style.display = currentUser ? 'none' : 'inline-flex';
+                $('logoutBtn').style.display = currentUser ? 'inline-flex' : 'none';
+                if (currentUser) $('logoutBtn').textContent = `Logout (${currentUser.displayName || currentUser.email?.split('@')[0] || 'User'})`;
+                adminNavLink.style.display = isAdmin ? 'inline' : 'none';
+                if (!isAdmin) adminDashboard.classList.remove('visible');
+            }
+
+            if (firebaseInitialized && auth) {
+                auth.onAuthStateChanged(async user => {
+                    if (user) { currentUser = user; await checkAdminStatus(); }
+                    else if (!currentUser || currentUser.uid !== 'admin-hardcoded') { currentUser = null; isAdmin = false; }
+                    updateUIForUser();
+                });
+            }
+
+            // Portfolio & Reviews
+            let allPortfolio = [], allReviews = [], allChatMessages = [];
+            let currentFilter = 'all', displayLimit = 8;
+            const defaultPortfolio = [
+                { id:'pf1', imageUrl:'https://picsum.photos/600/400?random=1', title:'Modern Logo Design', price:150, category:'logo', description:'Clean and modern logo for tech startups.', tags:['modern','clean','tech'], likes:24, creatorName:'Sanowar', websiteUrl:'', createdAt: new Date().toISOString() },
+                { id:'pf2', imageUrl:'https://picsum.photos/600/400?random=2', title:'E-commerce Website', price:800, category:'web', description:'Full-featured online store.', tags:['ecommerce','responsive'], likes:18, creatorName:'Sanowar', websiteUrl:'https://example-store.com', createdAt: new Date().toISOString() },
+                { id:'pf3', imageUrl:'https://picsum.photos/600/400?random=3', title:'Brand Identity Pack', price:350, category:'branding', description:'Complete brand identity.', tags:['brand','identity','corporate'], likes:32, creatorName:'Sanowar', websiteUrl:'', createdAt: new Date().toISOString() },
+                { id:'pf4', imageUrl:'https://picsum.photos/600/400?random=4', title:'Social Media Templates', price:100, category:'social', description:'Instagram and Facebook post templates.', tags:['social','instagram','template'], likes:45, creatorName:'Sanowar', websiteUrl:'', createdAt: new Date().toISOString() },
+                { id:'pf5', imageUrl:'https://picsum.photos/600/400?random=5', title:'Business Card Design', price:60, category:'print', description:'Professional business card.', tags:['print','business','card'], likes:15, creatorName:'Sanowar', websiteUrl:'', createdAt: new Date().toISOString() },
+                { id:'pf6', imageUrl:'https://picsum.photos/600/400?random=6', title:'SaaS Landing Page', price:1200, category:'web', description:'High-converting landing page.', tags:['saas','landing','conversion'], likes:28, creatorName:'Sanowar', websiteUrl:'https://example-saas.com', createdAt: new Date().toISOString() }
+            ];
+            const defaultReviews = [
+                { id:'r1', name:'Ahmed Khan', rating:5, comment:'Outstanding work!', date:'2026-05-15' },
+                { id:'r2', name:'Fatima Rahman', rating:5, comment:'Very professional and fast.', date:'2026-05-10' },
+                { id:'r3', name:'John Doe', rating:4, comment:'Great design quality.', date:'2026-04-28' }
+            ];
+
+            async function loadPortfolio() {
+                if (firebaseInitialized && db) {
+                    try { const snap = await db.collection('portfolio').orderBy('createdAt','desc').get(); allPortfolio = snap.docs.map(d => ({ id:d.id, ...d.data() })); if(!allPortfolio.length) allPortfolio = [...defaultPortfolio]; }
+                    catch(e) { const saved = JSON.parse(localStorage.getItem('sgwd-portfolio')||'[]'); allPortfolio = saved.length ? saved : [...defaultPortfolio]; }
+                } else {
+                    const saved = JSON.parse(localStorage.getItem('sgwd-portfolio')||'[]');
+                    allPortfolio = saved.length ? saved : [...defaultPortfolio];
+                }
+                localStorage.setItem('sgwd-portfolio', JSON.stringify(allPortfolio));
+                renderPortfolio();
+            }
+
+            function loadReviews() {
+                const saved = JSON.parse(localStorage.getItem('sgwd-reviews')||'[]');
+                allReviews = saved.length ? saved : [...defaultReviews];
+                renderReviews();
+            }
+
+            function renderPortfolio() {
+                const grid = $('portfolioGrid'), search = $('searchInput')?.value.toLowerCase() || '', loadMore = $('loadMoreBtn');
+                if (!grid) return;
+                let filtered = allPortfolio.filter(p => currentFilter === 'all' || p.category === currentFilter);
+                if (search) filtered = filtered.filter(p => p.title.toLowerCase().includes(search) || (p.description||'').toLowerCase().includes(search) || (p.tags||[]).some(t => t.toLowerCase().includes(search)));
+                const displayed = filtered.slice(0, displayLimit);
+                grid.innerHTML = displayed.map(p => `
+                <div class="portfolio-card" data-id="${p.id}">
+                  <div class="img-wrap"><img src="${p.imageUrl}" alt="${p.title}" draggable="false"><div class="watermark-overlay"></div><div class="img-protect-shield" title="Click to zoom"></div></div>
+                  <div class="card-body"><span class="category-tag">${p.category}</span><h3>${p.title}</h3><p style="font-size:0.8rem;color:var(--text-secondary);">by ${p.creatorName||'Sanowar'}</p><p style="font-size:0.85rem;color:var(--text-secondary);">${(p.description||'').slice(0,60)}...</p><div class="price">$${p.price}</div>${p.websiteUrl?`<a href="${p.websiteUrl}" target="_blank" class="website-link"><i class="fas fa-external-link-alt"></i> Visit</a>`:''}</div>
+                  <div class="card-actions">
+                    <button class="btn-view"><i class="fas fa-eye"></i></button>
+                    <button class="btn-order-now" data-title="${p.title}" data-category="${p.category}" data-price="${p.price}"><i class="fas fa-shopping-cart"></i> Order</button>
+                    <button class="btn-share"><i class="fas fa-share-alt"></i></button>
+                    <button class="btn-save like-btn" data-id="${p.id}"><i class="far fa-heart"></i> <span class="like-count">${p.likes||0}</span></button>
+                  </div>
+                </div>`).join('');
+                if (loadMore) loadMore.style.display = filtered.length > displayLimit ? 'inline-flex' : 'none';
+                attachPortfolioEvents();
+            }
+
+            function attachPortfolioEvents() {
+                $$('.img-protect-shield').forEach(shield => {
+                    shield.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const img = this.parentElement.querySelector('img');
+                        if (img) { $('zoomImage').src = img.src; $('zoomModal').classList.add('active'); }
+                    });
+                });
+                $$('.btn-order-now').forEach(btn => btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    $('orderDesignName').value = this.dataset.title;
+                    $('orderDesignCategory').value = this.dataset.category;
+                    $('orderBudget').value = this.dataset.price || '';
+                    $('orderModalOverlay').classList.add('active');
+                }));
+                $$('.btn-view').forEach(btn => btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const img = this.closest('.portfolio-card').querySelector('.img-wrap img');
+                    if (img) { $('zoomImage').src = img.src; $('zoomModal').classList.add('active'); }
+                }));
+                $$('.btn-share').forEach(btn => btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    if (navigator.share) navigator.share({ title:'SGWD Design', url:window.location.href }).catch(()=>{});
+                    else { navigator.clipboard.writeText(window.location.href).then(()=>showToast('Link copied!','success')); }
+                }));
+                $$('.like-btn').forEach(btn => btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    this.classList.toggle('liked');
+                    const countSpan = this.querySelector('.like-count');
+                    const currentLikes = parseInt(countSpan.textContent)||0;
+                    const newLikes = this.classList.contains('liked') ? currentLikes+1 : Math.max(0, currentLikes-1);
+                    countSpan.textContent = newLikes;
+                    this.querySelector('i').className = this.classList.contains('liked') ? 'fas fa-heart' : 'far fa-heart';
+                    const item = allPortfolio.find(p => p.id === this.dataset.id);
+                    if (item) { item.likes = newLikes; localStorage.setItem('sgwd-portfolio', JSON.stringify(allPortfolio)); }
+                }));
+            }
+
+            $('zoomModal')?.addEventListener('click', e => { if (e.target === e.currentTarget || e.target === $('closeZoom')) $('zoomModal').classList.remove('active'); });
+            $('closeZoom')?.addEventListener('click', () => $('zoomModal').classList.remove('active'));
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') $('zoomModal').classList.remove('active'); });
+
+            $('filterPills')?.addEventListener('click', e => {
+                if (e.target.classList.contains('filter-pill')) {
+                    $$('.filter-pill').forEach(p => p.classList.remove('active'));
+                    e.target.classList.add('active');
+                    currentFilter = e.target.dataset.category;
+                    displayLimit = 8;
+                    renderPortfolio();
+                }
+            });
+            $('searchInput')?.addEventListener('input', () => { displayLimit = 8; renderPortfolio(); });
+            $('loadMoreBtn')?.addEventListener('click', () => { displayLimit += 8; renderPortfolio(); });
+
+            function renderReviews() {
+                const grid = $('reviewsGrid');
+                if (!grid) return;
+                grid.innerHTML = allReviews.map(r => `
+                <div class="portfolio-card" style="cursor:default;padding:20px;">
+                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+                    <div style="width:40px;height:40px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">${(r.name||'A')[0]}</div>
+                    <div><strong>${r.name}</strong><br><span style="color:#f4b400;">${'⭐'.repeat(r.rating)}</span></div>
+                  </div>
+                  <p style="color:var(--text-secondary);font-size:0.9rem;">"${r.comment}"</p>
+                  <small style="color:var(--text-secondary);">${r.date}</small>
+                </div>`).join('');
+            }
+
+            // Order
+            $('orderForm')?.addEventListener('submit', async e => {
+                e.preventDefault();
+                const order = {
+                    fullName: $('orderFullName').value.trim(), email: $('orderEmail').value.trim(),
+                    phone: $('orderPhone').value.trim(), whatsapp: $('orderWhatsApp').value.trim(),
+                    designName: $('orderDesignName').value.trim(), designCategory: $('orderDesignCategory').value.trim(),
+                    budget: $('orderBudget').value || 'Not specified', details: $('orderDetails').value.trim(),
+                    status:'pending', userId: currentUser?.uid || 'guest', createdAt: new Date().toISOString()
+                };
+                if (!order.fullName || !order.email || !order.whatsapp) { showToast('Please fill all required fields.', 'error'); return; }
+                order.id = 'order-'+Date.now();
+                if (firebaseInitialized && db) {
+                    try { const ref = await db.collection('orders').add(order); order.id = ref.id; } catch(e) {
+                        const local = JSON.parse(localStorage.getItem('sgwd-orders')||'[]'); local.push(order); localStorage.setItem('sgwd-orders', JSON.stringify(local));
+                    }
+                } else {
+                    const local = JSON.parse(localStorage.getItem('sgwd-orders')||'[]'); local.push(order); localStorage.setItem('sgwd-orders', JSON.stringify(local));
+                }
+                const waMsg = encodeURIComponent(`🛒 New Order\n👤 ${order.fullName}\n📧 ${order.email}\n📱 ${order.whatsapp}\n🎨 ${order.designName}\n💰 $${order.budget}\n📝 ${order.details}`);
+                window.open(`https://wa.me/8801409583781?text=${waMsg}`, '_blank');
+                showToast('Order submitted!', 'success');
+                $('orderModalOverlay').classList.remove('active'); $('orderForm').reset();
+            });
+            $('closeOrderModal')?.addEventListener('click', () => $('orderModalOverlay').classList.remove('active'));
+            $('orderModalOverlay')?.addEventListener('click', e => { if(e.target === e.currentTarget) e.currentTarget.classList.remove('active'); });
+
+            // ---------- CHAT ----------
+            let chatOpen = false, isBotProcessing = false;
+            const chatMessages = $('chatMessages'), chatInput = $('chatInput'), chatWindow = $('chatWindow'), chatBadge = $('chatBadge'), chatTyping = $('chatTyping');
+            function getBotResponse(text) {
+                const t = text.toLowerCase().trim();
+                if (/[\u0980-\u09FF]/.test(t)) {
+                    if (/হাই|হ্যালো/.test(t)) return "আসসালামুআলাইকুম! 👋";
+                    if (/সেবা/.test(t)) return "🎨 গ্রাফিক ডিজাইন, 💻 ওয়েব, 📱 UI/UX, 🚀 SEO";
+                    return "আপনার মেসেজের জন্য ধন্যবাদ! 😊 WhatsApp: +8801409583781";
+                }
+                if (/hello|hi/.test(t)) return "Hello! 👋";
+                if (/service/.test(t)) return "🎨 Graphic, 💻 Web, 📱 UI/UX, 🚀 SEO";
+                if (/price/.test(t)) return "Logo: $60+, Web: $800+, Branding: $350+";
+                if (/contact/.test(t)) return "📱 WhatsApp: +8801409583781";
+                if (/sanowar/.test(t)) return "Sanowar is the founder & lead designer! 👨‍💻";
+                return "Thanks! Ask about services, pricing, or contact.";
+            }
+            function addChatMessage(sender, text) {
+                const div = document.createElement('div');
+                div.className = `msg ${sender==='user'?'user-msg':'bot-msg'}`;
+                div.innerHTML = `${text}<span class="msg-time">${new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span>`;
+                chatMessages.appendChild(div); chatMessages.scrollTop = chatMessages.scrollHeight;
+                allChatMessages.push({ sender, text, timestamp: new Date().toISOString() });
+                localStorage.setItem('sgwd-chats', JSON.stringify(allChatMessages));
+            }
+            function handleChatSend(userTextParam) {
+                if (isBotProcessing) return;
+                const userText = (userTextParam || chatInput.value).trim();
+                if (!userText) return;
+                isBotProcessing = true;
+                if (!userTextParam) { addChatMessage('user', userText); chatInput.value = ''; } else addChatMessage('user', userText);
+                chatTyping.style.display = 'flex';
+                setTimeout(() => {
+                    chatTyping.style.display = 'none';
+                    addChatMessage('bot', getBotResponse(userText));
+                    if (!chatOpen && chatBadge) { chatBadge.textContent = (parseInt(chatBadge.textContent)||0)+1; chatBadge.style.display = 'flex'; }
+                    isBotProcessing = false;
+                }, 600 + Math.random()*800);
+            }
+            $('chatSendBtn')?.addEventListener('click', () => handleChatSend());
+            chatInput?.addEventListener('keydown', e => { if (e.key==='Enter') { e.preventDefault(); handleChatSend(); } });
+            $('chatSuggestions')?.addEventListener('click', e => { if (e.target.classList.contains('chat-suggestion-chip')) handleChatSend(e.target.dataset.query); });
+            $('chatToggleBtn')?.addEventListener('click', () => {
+                chatOpen = !chatOpen;
+                chatWindow.classList.toggle('open', chatOpen);
+                if (chatOpen) { chatBadge.style.display = 'none'; setTimeout(() => chatInput.focus(), 300); }
+            });
+            $('chatClose')?.addEventListener('click', () => { chatOpen = false; chatWindow.classList.remove('open'); });
+
+            // ---------- ADMIN DASHBOARD CRUD ----------
+            function refreshAdminDashboard() {
+                if (!isAdmin) return;
+                // Orders
+                let orders = [];
+                if (firebaseInitialized && db) {
+                    db.collection('orders').orderBy('createdAt','desc').get().then(snap => {
+                        orders = snap.docs.map(d => ({id:d.id, ...d.data()}));
+                        updateDashboardCards(orders);
+                        renderAdminOrdersTable(orders);
+                    }).catch(() => {
+                        orders = JSON.parse(localStorage.getItem('sgwd-orders')||'[]');
+                        updateDashboardCards(orders); renderAdminOrdersTable(orders);
+                    });
+                } else {
+                    orders = JSON.parse(localStorage.getItem('sgwd-orders')||'[]');
+                    updateDashboardCards(orders); renderAdminOrdersTable(orders);
+                }
+                // Portfolio
+                renderAdminPortfolioTable();
+                // Reviews
+                renderAdminReviewsTable();
+                // Chat
+                renderAdminChatHistory();
+                // Counts
+                $('dashTotalPortfolio').textContent = allPortfolio.length;
+                $('dashTotalReviews').textContent = allReviews.length;
+                $('dashTotalChats').textContent = allChatMessages.length;
+                $('dashAppInstalls').textContent = appInstallCount;
+            }
+
+            function updateDashboardCards(orders) {
+                $('dashTotalOrders').textContent = orders.length;
+                $('dashPendingOrders').textContent = orders.filter(o=>o.status==='pending').length;
+                $('dashCompletedOrders').textContent = orders.filter(o=>o.status==='completed').length;
+                $('dashTotalUsers').textContent = currentUser ? 1 : 0;
+            }
+
+            function renderAdminOrdersTable(orders) {
+                const tbody = $('adminOrdersTbody');
+                if (!tbody) return;
+                tbody.innerHTML = orders.slice(0,20).map(o => `
+                <tr><td>${o.fullName||'N/A'}</td><td>${o.designName||'N/A'}</td><td>$${o.budget||'N/A'}</td>
+                  <td><span class="status-badge ${o.status||'pending'}">${o.status||'pending'}</span></td>
+                  <td>${o.createdAt?new Date(o.createdAt).toLocaleDateString():'N/A'}</td>
+                  <td><select class="status-update" data-id="${o.id}">
+                    <option value="pending" ${o.status==='pending'?'selected':''}>Pending</option>
+                    <option value="in-progress" ${o.status==='in-progress'?'selected':''}>In Progress</option>
+                    <option value="completed" ${o.status==='completed'?'selected':''}>Completed</option></select></td></tr>`).join('');
+                document.querySelectorAll('.status-update').forEach(sel => sel.addEventListener('change', function() {
+                    const oid = this.dataset.id, ns = this.value;
+                    if (firebaseInitialized && db) db.collection('orders').doc(oid).update({ status:ns }).catch(()=>{});
+                    const local = JSON.parse(localStorage.getItem('sgwd-orders')||'[]');
+                    const idx = local.findIndex(o=>o.id===oid); if(idx>=0) { local[idx].status=ns; localStorage.setItem('sgwd-orders', JSON.stringify(local)); }
+                    showToast(`Status → "${ns}"`, 'success'); refreshAdminDashboard();
+                }));
+            }
+
+            // ---- Portfolio Admin CRUD ----
+            function renderAdminPortfolioTable() {
+                const tbody = $('adminPortfolioTbody');
+                if (!tbody) return;
+                tbody.innerHTML = allPortfolio.map(p => `
+                <tr>
+                    <td><img src="${p.imageUrl}" style="width:40px;height:40px;border-radius:6px;object-fit:cover;" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22><rect fill=%22%23ccc%22 width=%2240%22 height=%2240%22/><text x=%2220%22 y=%2224%22 text-anchor=%22middle%22 fill=%22%23333%22>?</text></svg>'"></td>
+                    <td>${p.title}</td><td>$${p.price}</td><td>${p.category}</td>
+                    <td>${p.createdAt?new Date(p.createdAt).toLocaleDateString():'N/A'}</td><td>${p.likes||0}</td>
+                    <td>
+                        <button class="btn btn-xs btn-outline edit-portfolio-btn" data-id="${p.id}"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-xs btn-danger delete-portfolio-btn" data-id="${p.id}"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>`).join('');
+                // Edit handler
+                document.querySelectorAll('.edit-portfolio-btn').forEach(btn => btn.addEventListener('click', function() {
+                    const id = this.dataset.id;
+                    const item = allPortfolio.find(p => p.id === id);
+                    if (!item) return;
+                    $('pfEditingId').value = item.id;
+                    $('pfImageUrl').value = item.imageUrl || '';
+                    $('pfTitle').value = item.title || '';
+                    $('pfPrice').value = item.price || '';
+                    $('pfCategory').value = item.category || 'logo';
+                    $('pfWebsiteUrl').value = item.websiteUrl || '';
+                    $('pfCreatorName').value = item.creatorName || 'Sanowar';
+                    $('pfDescription').value = item.description || '';
+                    $('pfTags').value = (item.tags||[]).join(', ');
+                    $('portfolioFormTitle').textContent = '✏️ Edit Portfolio Item';
+                    $('pfSubmitBtn').textContent = 'Update Portfolio';
+                    $('pfCancelEditBtn').style.display = 'inline-flex';
+                    $('portfolioAdminSection').scrollIntoView({ behavior:'smooth' });
+                }));
+                // Delete handler
+                document.querySelectorAll('.delete-portfolio-btn').forEach(btn => btn.addEventListener('click', function() {
+                    if (!confirm('Delete this portfolio item?')) return;
+                    const id = this.dataset.id;
+                    allPortfolio = allPortfolio.filter(p => p.id !== id);
+                    localStorage.setItem('sgwd-portfolio', JSON.stringify(allPortfolio));
+                    if (firebaseInitialized && db) db.collection('portfolio').doc(id).delete().catch(()=>{});
+                    renderPortfolio();
+                    renderAdminPortfolioTable();
+                    $('dashTotalPortfolio').textContent = allPortfolio.length;
+                    showToast('Portfolio item deleted.', 'info');
+                }));
+            }
+
+            $('addPortfolioForm')?.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const editingId = $('pfEditingId').value;
+                const data = {
+                    imageUrl: $('pfImageUrl').value.trim(),
+                    title: $('pfTitle').value.trim(),
+                    price: parseFloat($('pfPrice').value) || 0,
+                    category: $('pfCategory').value,
+                    websiteUrl: $('pfWebsiteUrl').value.trim(),
+                    creatorName: $('pfCreatorName').value.trim() || 'Sanowar',
+                    description: $('pfDescription').value.trim(),
+                    tags: $('pfTags').value.split(',').map(t => t.trim()).filter(Boolean),
+                    updatedAt: new Date().toISOString()
+                };
+                if (!data.imageUrl || !data.title) { showToast('Image URL and Title are required.', 'error'); return; }
+                if (editingId) {
+                    // Edit
+                    const idx = allPortfolio.findIndex(p => p.id === editingId);
+                    if (idx >= 0) {
+                        allPortfolio[idx] = { ...allPortfolio[idx], ...data };
+                    }
+                    if (firebaseInitialized && db) db.collection('portfolio').doc(editingId).update(data).catch(()=>{});
+                } else {
+                    // Add
+                    const newItem = { id: 'pf-'+Date.now(), ...data, createdAt: new Date().toISOString(), likes: 0 };
+                    allPortfolio.unshift(newItem);
+                    if (firebaseInitialized && db) db.collection('portfolio').doc(newItem.id).set(newItem).catch(()=>{});
+                }
+                localStorage.setItem('sgwd-portfolio', JSON.stringify(allPortfolio));
+                resetPortfolioForm();
+                renderPortfolio();
+                renderAdminPortfolioTable();
+                $('dashTotalPortfolio').textContent = allPortfolio.length;
+                showToast(editingId ? 'Portfolio updated!' : 'Portfolio added!', 'success');
+            });
+
+            $('pfCancelEditBtn')?.addEventListener('click', resetPortfolioForm);
+
+            function resetPortfolioForm() {
+                $('pfEditingId').value = '';
+                $('addPortfolioForm').reset();
+                $('pfCreatorName').value = 'Sanowar';
+                $('portfolioFormTitle').textContent = '➕ Add Portfolio Item';
+                $('pfSubmitBtn').textContent = 'Add Portfolio';
+                $('pfCancelEditBtn').style.display = 'none';
+            }
+
+            // ---- Review Admin CRUD ----
+            function renderAdminReviewsTable() {
+                const tbody = $('adminReviewsTbody');
+                if (!tbody) return;
+                tbody.innerHTML = allReviews.map(r => `
+                <tr>
+                    <td>${r.name}</td><td>${'⭐'.repeat(r.rating)}</td><td>${r.comment}</td><td>${r.date}</td>
+                    <td>
+                        <button class="btn btn-xs btn-outline edit-review-btn" data-id="${r.id}"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-xs btn-danger delete-review-btn" data-id="${r.id}"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>`).join('');
+                document.querySelectorAll('.edit-review-btn').forEach(btn => btn.addEventListener('click', function() {
+                    const id = this.dataset.id;
+                    const item = allReviews.find(r => r.id === id);
+                    if (!item) return;
+                    $('rvEditingId').value = item.id;
+                    $('rvName').value = item.name || '';
+                    $('rvRating').value = item.rating || 5;
+                    $('rvComment').value = item.comment || '';
+                    $('rvDate').value = item.date || '';
+                    $('reviewFormTitle').textContent = '✏️ Edit Review';
+                    $('rvSubmitBtn').textContent = 'Update Review';
+                    $('rvCancelEditBtn').style.display = 'inline-flex';
+                }));
+                document.querySelectorAll('.delete-review-btn').forEach(btn => btn.addEventListener('click', function() {
+                    if (!confirm('Delete this review?')) return;
+                    const id = this.dataset.id;
+                    allReviews = allReviews.filter(r => r.id !== id);
+                    localStorage.setItem('sgwd-reviews', JSON.stringify(allReviews));
+                    if (firebaseInitialized && db) db.collection('reviews').doc(id).delete().catch(()=>{});
+                    renderReviews();
+                    renderAdminReviewsTable();
+                    $('dashTotalReviews').textContent = allReviews.length;
+                    showToast('Review deleted.', 'info');
+                }));
+            }
+
+            $('addReviewForm')?.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const editingId = $('rvEditingId').value;
+                const data = {
+                    name: $('rvName').value.trim(),
+                    rating: parseInt($('rvRating').value),
+                    comment: $('rvComment').value.trim(),
+                    date: $('rvDate').value || new Date().toISOString().split('T')[0]
+                };
+                if (!data.name || !data.comment) { showToast('Name and comment required.', 'error'); return; }
+                if (editingId) {
+                    const idx = allReviews.findIndex(r => r.id === editingId);
+                    if (idx >= 0) allReviews[idx] = { ...allReviews[idx], ...data };
+                    if (firebaseInitialized && db) db.collection('reviews').doc(editingId).update(data).catch(()=>{});
+                } else {
+                    const newItem = { id: 'r-'+Date.now(), ...data };
+                    allReviews.unshift(newItem);
+                    if (firebaseInitialized && db) db.collection('reviews').doc(newItem.id).set(newItem).catch(()=>{});
+                }
+                localStorage.setItem('sgwd-reviews', JSON.stringify(allReviews));
+                resetReviewForm();
+                renderReviews();
+                renderAdminReviewsTable();
+                $('dashTotalReviews').textContent = allReviews.length;
+                showToast(editingId ? 'Review updated!' : 'Review added!', 'success');
+            });
+
+            $('rvCancelEditBtn')?.addEventListener('click', resetReviewForm);
+
+            function resetReviewForm() {
+                $('rvEditingId').value = '';
+                $('addReviewForm').reset();
+                $('reviewFormTitle').textContent = '➕ Add Review';
+                $('rvSubmitBtn').textContent = 'Add Review';
+                $('rvCancelEditBtn').style.display = 'none';
+            }
+
+            // Chat History
+            function renderAdminChatHistory() {
+                const container = $('adminChatHistory');
+                if (!container) return;
+                if (!allChatMessages.length) { container.innerHTML = '<p style="color:var(--text-secondary);">No chat messages yet.</p>'; return; }
+                container.innerHTML = allChatMessages.map(m => `
+                <div style="padding:6px 0;border-bottom:1px solid var(--border);">
+                    <strong>${m.sender==='user'?'User':'Bot'}:</strong> ${m.text}
+                    <small style="color:var(--text-secondary);">${new Date(m.timestamp).toLocaleString()}</small>
+                </div>`).join('');
+            }
+
+            $('clearChatsBtn')?.addEventListener('click', () => {
+                if (confirm('Clear all chats?')) { allChatMessages = []; localStorage.removeItem('sgwd-chats'); renderAdminChatHistory(); $('chatMessages').innerHTML = ''; refreshAdminDashboard(); }
+            });
+
+            // Visitor counter
+            let liveVisitors = Math.floor(Math.random()*20)+5;
+            setInterval(() => { liveVisitors = Math.max(1, liveVisitors + Math.floor(Math.random()*7)-3); $('liveCount').textContent = liveVisitors; }, 8000);
+
+            // Security
+            document.addEventListener('contextmenu', e => { if (!e.target.isContentEditable && !e.target.closest('input,textarea,select')) { e.preventDefault(); showToast('🔒 Content protected.', 'info'); } });
+            document.addEventListener('keydown', e => { if (e.key==='F12'||(e.ctrlKey&&e.shiftKey&&e.key==='I')||(e.ctrlKey&&e.key==='u')||(e.ctrlKey&&e.key==='s')||(e.ctrlKey&&e.key==='p')) { e.preventDefault(); showToast('🔒 Disabled.', 'info'); } });
+
+            // Init
+            function init() {
+                loadSettings();
+                loadChatMessages();
+                loadReviews();
+                loadPortfolio().then(() => {
+                    updateUIForUser();
+                    if (!isAdmin && sessionStorage.getItem('sgwd-admin-active') === 'true') {
+                        currentUser = { uid:'admin-hardcoded', email:ADMIN_EMAIL, displayName:'Sanowar Admin' };
+                        isAdmin = true; updateUIForUser();
+                    }
+                    if (isAdmin && window.location.hash === '#admin') { adminDashboard.classList.add('visible'); refreshAdminDashboard(); }
+                    showInstallPopup();
+                });
+            }
+            init();
+        })();
+    </script>
+</body>
+</html>
